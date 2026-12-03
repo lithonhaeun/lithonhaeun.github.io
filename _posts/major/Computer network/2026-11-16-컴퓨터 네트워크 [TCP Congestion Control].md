@@ -202,7 +202,7 @@ A의 λ'in을 엄청 올리면 위쪽 큐에 도착하는 D의 패킷은 전부 
 
 #### ④ Insights: 지금까지 정리
 
-![img.png](img.png)
+![img.png](/assets/img/major/computer-network/2026-11-16-컴퓨터-네트워크-tcp-congestion-control/tcp-congestion-control-23.png)
 
 1. throughput은 capacity를 절대 못 넘어요. 
    - 원인 : 링크를 flow 2개가 같이 쓰니, 공평하게 나누면 한 flow 몫은 R/2예요.
@@ -343,7 +343,7 @@ sender는 ACK로만 혼잡 여부를 알 수 있고, ACK가 돌아오는 데 1 R
 
 #### ③ Additive increase를 그림으로 보면
 
-![img_1.png](img_1.png)!
+![img_1.png](/assets/img/major/computer-network/2026-11-16-컴퓨터-네트워크-tcp-congestion-control/tcp-congestion-control-24.png)!
 
 cwnd가 4라고 해 볼게요.<br>
 그림의 숫자는 byte가 아니라 **MSS 기준 세그먼트 개수**예요.<br>
