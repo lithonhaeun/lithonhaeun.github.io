@@ -1,0 +1,90 @@
+{% raw %}
+<div class="cwq" id="cwq-ssthresh">
+<style>
+.cwq{margin:1.5em 0;font-family:var(--body,var(--sans));color:var(--text)}
+.cwq .cwq-cond{background:var(--panel);border-left:3px solid var(--red);padding:12px 16px;font-size:14px;line-height:1.8;margin:0 0 1.2em}
+.cwq .cwq-card{border:1px solid rgba(202,30,8,.35);background:#fffdf5;padding:16px 18px;margin:0 0 14px}
+.cwq .cwq-q{font-size:15px;font-weight:700;margin:0 0 10px;line-height:1.6}
+.cwq .cwq-op{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;font-size:14px;line-height:1.5;border:1px solid rgba(142,22,6,.22);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.cwq .cwq-op:hover{border-color:rgba(202,30,8,.55)}
+.cwq .cwq-op.sel{border:1.5px solid var(--red);background:rgba(202,30,8,.06)}
+.cwq .cwq-op.ok{border:1.5px solid #2e7d4f;background:#e6f4ea}
+.cwq .cwq-op.no{border:1.5px solid #ca1e08;background:#fbe3df}
+.cwq .cwq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cwq .cwq-grid .cwq-op{padding:6px}
+.cwq .cwq-grid svg{display:block;width:100%;height:auto}
+.cwq .cwq-chk{margin-top:4px;padding:7px 18px;font-size:14px;background:var(--red);color:var(--bg);border:0;cursor:pointer}
+.cwq .cwq-chk:disabled{opacity:.4;cursor:default}
+.cwq .cwq-err{font-size:13px;color:#ca1e08;margin:6px 0 0;min-height:0}
+.cwq .cwq-fb{font-size:14px;line-height:1.7;margin:8px 0 0}
+.cwq .cwq-score{font-size:15px;font-weight:700;color:var(--ink);margin:4px 0 0}
+@media (max-width:600px){.cwq .cwq-grid{grid-template-columns:1fr}}
+</style>
+<div class="cwq-cond">
+조건: cwnd 단위는 MSS · 시작 cwnd = 1, ssthresh = 8 · slow start는 ssthresh를 넘지 않음<br>
+timeout → ssthresh = cwnd/2, cwnd = 1 · 3 dup ACK → ssthresh = cwnd/2, cwnd = 새 ssthresh<br>
+사건: cwnd가 처음 12가 되는 RTT에 timeout, 그 뒤 cwnd가 다시 8이 되는 RTT에 3 dup ACK, RTT 15까지 진행
+</div>
+<div class="cwq-list"></div>
+<div class="cwq-score"></div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('cwq-ssthresh');
+var G={
+A:[[0,1],[1,2],[2,4],[3,8],[4,9],[5,10],[6,11],[7,12],[7,1],[8,2],[9,4],[10,6],[11,7],[12,8],[12,4],[13,5],[14,6],[15,7]],
+B:[[0,1],[1,2],[2,4],[3,8],[4,9],[5,10],[6,11],[7,12],[7,1],[8,2],[9,4],[10,8],[11,9],[12,10],[12,5],[13,6],[14,7],[15,8]],
+C:[[0,1],[1,2],[2,4],[3,8],[4,9],[5,10],[6,11],[7,12],[7,1],[8,2],[9,4],[10,6],[11,7],[12,8],[12,1],[13,2],[14,4],[15,5]],
+D:[[0,1],[1,2],[2,4],[3,8],[4,9],[5,10],[6,11],[7,12],[7,6],[8,7],[9,8],[9,4],[10,5],[11,6],[12,7],[13,8],[14,9],[15,10]]};
+function svg(p){
+var W=300,H=150,l=24,b=18,t=8,r=8;
+function X(v){return l+v/15*(W-l-r)}
+function Y(v){return H-b-v/13*(H-b-t)}
+var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="cwnd 그래프">';
+s+='<line x1="'+l+'" y1="'+(H-b)+'" x2="'+(W-r)+'" y2="'+(H-b)+'" stroke="#999"/>';
+s+='<line x1="'+l+'" y1="'+t+'" x2="'+l+'" y2="'+(H-b)+'" stroke="#999"/>';
+s+='<line x1="'+l+'" y1="'+Y(8)+'" x2="'+(W-r)+'" y2="'+Y(8)+'" stroke="#ca1e08" stroke-dasharray="4 3" stroke-width="1"/>';
+[0,4,8,12].forEach(function(v){s+='<text x="'+(l-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" fill="#666" font-size="11">'+v+'</text>'});
+[0,5,10,15].forEach(function(v){s+='<text x="'+X(v)+'" y="'+(H-3)+'" text-anchor="middle" fill="#666" font-size="11">'+v+'</text>'});
+s+='<polyline fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" points="'+p.map(function(q){return X(q[0])+','+Y(q[1])}).join(' ')+'"/>';
+p.forEach(function(q){s+='<circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="2.5" fill="#111"/>'});
+return s+'</svg>';
+}
+var Q=[
+{q:'1. 조건대로 RTT 0~15의 cwnd를 그린 그래프는? (빨간 점선 = 처음 ssthresh 8)',g:1,o:[['가',G.B],['나',G.D],['다',G.A],['라',G.C]],a:2,e:'정답은 다. 1, 2, 4, 8에서 AI로 바뀌어 12까지 오르고, RTT 7의 timeout으로 1이 돼요(ssthresh = 12/2 = 6). 다시 2, 4, 6(6에서 멈춤), 7, 8까지 오르고, RTT 12의 3 dup ACK로 4가 된 뒤 5, 6, 7로 올라가요. 가는 ssthresh 6을 무시하고 8까지 2배로 올렸고, 나는 timeout인데 절반으로만 줄였고, 라는 3 dup ACK인데 1로 떨어뜨렸어요.'},
+{q:'2. RTT 7에서 timeout이 난 직후 ssthresh는?',o:['4','6','8','12'],a:1,e:'새 ssthresh는 원래 ssthresh(8)가 아니라 loss 순간의 cwnd를 기준으로 해요. timeout 직전 cwnd가 12였으니 ssthresh = 12/2 = 6이고, cwnd는 1로 떨어져요.'},
+{q:'3. RTT 10의 cwnd는?',o:['4','6','7','8'],a:1,e:'RTT 9의 cwnd가 4라서 2배면 8이지만, slow start는 ssthresh(6)를 넘지 않아요. 그래서 6에서 멈추고 다음 RTT부터 AI로 +1씩 올라가요.'},
+{q:'4. RTT 12에서 3 dup ACK가 난 직후 cwnd와 ssthresh는?',o:['cwnd 1, ssthresh 4','cwnd 4, ssthresh 4','cwnd 4, ssthresh 8','cwnd 8, ssthresh 4'],a:1,e:'직전 cwnd가 8이니 ssthresh = 4이고, 3 dup ACK는 cwnd를 새 ssthresh로 두니 cwnd도 4예요. 그래서 slow start 없이 바로 AI로 5, 6, 7이 돼요.'},
+{q:'5. slow start가 일어난 RTT 구간을 모두 고르면?',o:['RTT 0~3과 RTT 7~10','RTT 0~7','RTT 0~3과 RTT 7~12','RTT 0~3만'],a:0,e:'처음 1→8(RTT 0~3), timeout 뒤 1→6(RTT 7~10)이 slow start예요. 3 dup ACK 뒤에는 cwnd가 ssthresh와 같아서 바로 AI예요.'},
+{q:'6. 두 번째 loss(RTT 12)가 3 dup ACK가 아니라 timeout이었다면, RTT 12~15의 cwnd는?',o:['8 → 1, 2, 4, 5','8 → 4, 5, 6, 7','8 → 1, 2, 4, 8','8 → 1, 2, 3, 4'],a:0,e:'ssthresh = 8/2 = 4, cwnd = 1이에요. 1, 2, 4까지 slow start(4에서 멈춤), 그다음 RTT에 AI로 5가 돼요.'},
+{q:'7. 3 dup ACK일 때 cwnd를 1이 아니라 절반으로만 줄이는 이유는?',o:['timeout보다 loss가 더 많이 났다는 뜻이라서','빠진 packet 뒤의 packet들이 도착하고 있어서 네트워크가 아직 전달 중이라서','ssthresh를 바꾸지 않기 위해서','받는 쪽 버퍼(rwnd)가 꽉 찼다는 뜻이라서'],a:1,e:'duplicate ACK는 받는 쪽이 뒤 packet을 받았을 때 보내요. 3번 더 왔다는 건 뒤로 3개가 도착했다는 뜻이라, 가벼운 혼잡으로 보고 절반만 줄여요. timeout은 ACK가 아예 안 온 심한 혼잡이라 1로 가요.'}
+];
+var list=root.querySelector('.cwq-list'),score=root.querySelector('.cwq-score'),done={};
+Q.forEach(function(it,i){
+var c=document.createElement('div');c.className='cwq-card';
+var h='<p class="cwq-q">'+it.q+'</p><div class="'+(it.g?'cwq-grid':'')+'">';
+it.o.forEach(function(o,j){
+h+=it.g?'<button type="button" class="cwq-op" data-j="'+j+'"><span style="font-size:13px;color:#666">'+o[0]+'</span>'+svg(o[1])+'</button>'
+:'<button type="button" class="cwq-op" data-j="'+j+'">'+o+'</button>';
+});
+h+='</div><button type="button" class="cwq-chk">확인</button><p class="cwq-err"></p><p class="cwq-fb"></p>';
+c.innerHTML=h;list.appendChild(c);
+var sel=null,ops=c.querySelectorAll('.cwq-op'),err=c.querySelector('.cwq-err'),fb=c.querySelector('.cwq-fb'),chk=c.querySelector('.cwq-chk');
+Array.prototype.forEach.call(ops,function(b){b.onclick=function(){
+if(done[i]!==undefined)return;
+Array.prototype.forEach.call(ops,function(x){x.classList.remove('sel')});
+b.classList.add('sel');sel=+b.getAttribute('data-j');err.textContent='';
+}});
+chk.onclick=function(){
+if(done[i]!==undefined)return;
+if(sel===null){err.textContent='보기를 먼저 골라 주세요';return}
+done[i]=(sel===it.a);chk.disabled=true;
+Array.prototype.forEach.call(ops,function(x,j){x.classList.remove('sel');if(j===it.a)x.classList.add('ok');else if(j===sel)x.classList.add('no')});
+fb.innerHTML='<strong style="color:'+(done[i]?'#2e7d4f':'#ca1e08')+'">'+(done[i]?'정답!':'아쉬워요')+'</strong> · '+it.e;
+var n=Object.keys(done).length,s=0;for(var k in done){if(done[k])s++}
+score.textContent=n+'/'+Q.length+'문제 풂 · '+s+'개 정답';
+};
+});
+})();
+</script>
+{% endraw %}
