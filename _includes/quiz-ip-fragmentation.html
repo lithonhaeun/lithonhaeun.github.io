@@ -1,0 +1,70 @@
+{% raw %}
+<div class="cwq" id="cwq-ipfrag">
+<style>
+.cwq{margin:1.5em 0;font-family:var(--body,var(--sans));color:var(--text)}
+.cwq .cwq-cond{background:var(--panel);border-left:3px solid var(--red);padding:12px 16px;font-size:14px;line-height:1.8;margin:0 0 1.2em}
+.cwq .cwq-card{border:1px solid rgba(202,30,8,.35);background:#fffdf5;padding:16px 18px;margin:0 0 14px}
+.cwq .cwq-q{font-size:15px;font-weight:700;margin:0 0 10px;line-height:1.6}
+.cwq .cwq-op{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;font-size:14px;line-height:1.5;border:1px solid rgba(142,22,6,.22);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.cwq .cwq-op:hover{border-color:rgba(202,30,8,.55)}
+.cwq .cwq-op.sel{border:1.5px solid var(--red);background:rgba(202,30,8,.06)}
+.cwq .cwq-op.ok{border:1.5px solid #2e7d4f;background:#e6f4ea}
+.cwq .cwq-op.no{border:1.5px solid #ca1e08;background:#fbe3df}
+.cwq .cwq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cwq .cwq-grid .cwq-op{padding:6px}
+.cwq .cwq-grid svg{display:block;width:100%;height:auto}
+.cwq .cwq-chk{margin-top:4px;padding:7px 18px;font-size:14px;background:var(--red);color:var(--bg);border:0;cursor:pointer}
+.cwq .cwq-chk:disabled{opacity:.4;cursor:default}
+.cwq .cwq-err{font-size:13px;color:#ca1e08;margin:6px 0 0;min-height:0}
+.cwq .cwq-fb{font-size:14px;line-height:1.7;margin:8px 0 0}
+.cwq .cwq-score{font-size:15px;font-weight:700;color:var(--ink);margin:4px 0 0}
+@media (max-width:600px){.cwq .cwq-grid{grid-template-columns:1fr}}
+</style>
+<div class="cwq-cond">
+조건: IP 옵션 없음(헤더 20 B) · length는 헤더까지 포함한 total length<br>
+fragment offset은 원본 데이터에서의 바이트 위치 ÷ 8
+</div>
+<div class="cwq-list"></div>
+<div class="cwq-score"></div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('cwq-ipfrag');
+var Q=[
+{q:'1. 4000 B datagram(헤더 20 B)이 MTU 1500 B 링크를 지나 세 조각으로 쪼개졌어요. 세 번째 조각의 length(total length)는?',o:['1020','1040','1000','1500'],a:1,e:'데이터는 4000 − 20 = 3980 B이고, 앞 두 조각이 1480 B씩 가져가요. 남은 데이터는 3980 − 2960 = 1020 B인데, 조각마다 헤더 20 B가 붙으니 length는 1040이에요. 1020은 헤더를 깜빡한 답이에요.'},
+{q:'2. 같은 예시에서 두 번째 조각의 fragment offset 값은?',o:['1480','1500','185','187'],a:2,e:'두 번째 조각은 원본 데이터의 1480번 바이트부터 시작해요. offset 필드에는 8로 나눈 값을 적으니까 1480 ÷ 8 = 185예요.'},
+{q:'3. 받은 datagram의 MF = 0이고 fragment offset = 0이에요. 이 datagram은?',o:['맨 첫 번째 조각','맨 마지막 조각','쪼개지지 않은 datagram','DF가 1인 datagram'],a:2,e:'뒤 조각이 없고(MF 0) 원본의 맨 앞부터 시작하니까(offset 0), 처음부터 끝까지 다 들어 있는 거예요. 즉 쪼개지지 않은 datagram이에요.'},
+{q:'4. 쪼개진 조각들을 다시 합치는(reassembly) 곳은?',o:['쪼갠 라우터','MTU가 다시 커지는 다음 라우터','경로상의 모든 라우터','destination 호스트'],a:3,e:'IPv4에서 reassembly는 destination에서만 해요. 조각마다 다른 경로로 올 수 있어서 중간 라우터가 합치기 애매하거든요.'},
+{q:'5. 5000 B datagram(헤더 20 B)이 MTU 1500 B 링크를 지나요. 조각은 몇 개이고, 마지막 조각의 length는?',o:['3개, 2060','4개, 540','4개, 560','4개, 580'],a:2,e:'데이터 4980 B를 1480 B씩 나누면 1480 × 3 = 4440, 남은 데이터가 540 B라서 조각은 4개예요. 마지막 조각에 헤더 20 B를 더하면 length는 560이에요.'},
+{q:'6. 5번 문제의 마지막 조각 offset 값은?',o:['555','4440','370','560'],a:0,e:'마지막 조각은 원본 데이터의 4440번 바이트부터 시작해요. 4440 ÷ 8 = 555예요.'},
+{q:'7. DF = 1인 datagram이 자기보다 MTU가 작은 링크를 만나면?',o:['라우터가 그래도 쪼개서 보내요','라우터가 datagram을 버려요','destination이 대신 쪼개요','MF를 1로 바꿔서 보내요'],a:1,e:'Don\'t Fragment는 쪼개지 말고 차라리 버리라는 뜻이에요. 그래서 그 라우터에서 버려져요.'}
+];
+var list=root.querySelector('.cwq-list'),score=root.querySelector('.cwq-score'),done={};
+Q.forEach(function(it,i){
+var c=document.createElement('div');c.className='cwq-card';
+var h='<p class="cwq-q">'+it.q+'</p><div class="'+(it.g?'cwq-grid':'')+'">';
+it.o.forEach(function(o,j){
+h+=it.g?'<button type="button" class="cwq-op" data-j="'+j+'"><span style="font-size:13px;color:#666">'+o[0]+'</span>'+svg(o[1])+'</button>'
+:'<button type="button" class="cwq-op" data-j="'+j+'">'+o+'</button>';
+});
+h+='</div><button type="button" class="cwq-chk">확인</button><p class="cwq-err"></p><p class="cwq-fb"></p>';
+c.innerHTML=h;list.appendChild(c);
+var sel=null,ops=c.querySelectorAll('.cwq-op'),err=c.querySelector('.cwq-err'),fb=c.querySelector('.cwq-fb'),chk=c.querySelector('.cwq-chk');
+Array.prototype.forEach.call(ops,function(b){b.onclick=function(){
+if(done[i]!==undefined)return;
+Array.prototype.forEach.call(ops,function(x){x.classList.remove('sel')});
+b.classList.add('sel');sel=+b.getAttribute('data-j');err.textContent='';
+}});
+chk.onclick=function(){
+if(done[i]!==undefined)return;
+if(sel===null){err.textContent='보기를 먼저 골라 주세요';return}
+done[i]=(sel===it.a);chk.disabled=true;
+Array.prototype.forEach.call(ops,function(x,j){x.classList.remove('sel');if(j===it.a)x.classList.add('ok');else if(j===sel)x.classList.add('no')});
+fb.innerHTML='<strong style="color:'+(done[i]?'#2e7d4f':'#ca1e08')+'">'+(done[i]?'정답!':'아쉬워요')+'</strong> · '+it.e;
+var n=Object.keys(done).length,s=0;for(var k in done){if(done[k])s++}
+score.textContent=n+'/'+Q.length+'문제 풂 · '+s+'개 정답';
+};
+});
+})();
+</script>
+{% endraw %}
