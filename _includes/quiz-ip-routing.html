@@ -1,0 +1,68 @@
+{% raw %}
+<div class="cwq" id="cwq-iprouting">
+<style>
+.cwq{margin:1.5em 0;font-family:var(--body,var(--sans));color:var(--text)}
+.cwq .cwq-cond{background:var(--panel);border-left:3px solid var(--red);padding:12px 16px;font-size:14px;line-height:1.8;margin:0 0 1.2em}
+.cwq .cwq-card{border:1px solid rgba(202,30,8,.35);background:#fffdf5;padding:16px 18px;margin:0 0 14px}
+.cwq .cwq-q{font-size:15px;font-weight:700;margin:0 0 10px;line-height:1.6}
+.cwq .cwq-op{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;font-size:14px;line-height:1.5;border:1px solid rgba(142,22,6,.22);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.cwq .cwq-op:hover{border-color:rgba(202,30,8,.55)}
+.cwq .cwq-op.sel{border:1.5px solid var(--red);background:rgba(202,30,8,.06)}
+.cwq .cwq-op.ok{border:1.5px solid #2e7d4f;background:#e6f4ea}
+.cwq .cwq-op.no{border:1.5px solid #ca1e08;background:#fbe3df}
+.cwq .cwq-chk{margin-top:4px;padding:7px 18px;font-size:14px;background:var(--red);color:var(--bg);border:0;cursor:pointer}
+.cwq .cwq-chk:disabled{opacity:.4;cursor:default}
+.cwq .cwq-err{font-size:13px;color:#ca1e08;margin:6px 0 0;min-height:0}
+.cwq .cwq-fb{font-size:14px;line-height:1.7;margin:8px 0 0}
+.cwq .cwq-score{font-size:15px;font-weight:700;color:var(--ink);margin:4px 0 0}
+</style>
+<div class="cwq-cond">
+IP routing 12문제예요.<br>
+Dijkstra 문제는 본문 예제 그래프(u, v, w, x, y, z)를 기준으로 풀어요.
+</div>
+<div class="cwq-list"></div>
+<div class="cwq-score"></div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('cwq-iprouting');
+var Q=[
+{q:'1. 모든 라우터가 전체 topology와 link cost를 알고 계산하는 global 알고리즘의 대표는?',o:['Bellman-Ford','Dijkstra','BGP','RIP'],a:1,e:'global = link state = Dijkstra, decentralized = distance vector = Bellman-Ford예요. 이 대응은 꼭 기억하기!'},
+{q:'2. distance vector 알고리즘에서 라우터는 자기 DV를 누구에게 보낼까?',o:['같은 AS 안의 모든 라우터','바로 이웃한 라우터에게만','gateway router에게만','중앙 controller에게만'],a:1,e:'link state는 AS 안 모두에게 flooding하고, distance vector는 이웃에게만 보내요.'},
+{q:'3. 자기 자신을 빼고 node가 n개인 네트워크에서 Dijkstra의 loop는 몇 번 돌까?',o:['n − 1번','n번','n²번','상황마다 다름'],a:1,e:'한 번 돌 때마다 node 하나가 N\'에 들어가요. 그래서 k번 돌면 k개 목적지가 확정되고, 정확히 n번 돌고 끝나요.'},
+{q:'4. 본문 예제에서 step 1(x를 N\'에 추가)이 끝난 뒤 D(w), p(w)는?',o:['5, u','4, x','3, y','3, x'],a:1,e:'D(w) = min(5, D(x) + c(x,w)) = min(5, 1 + 3) = 4이고, x를 거치니까 p(w) = x예요. 3, y가 되는 건 step 2예요.'},
+{q:'5. 본문 예제의 결과로 u가 z에게 packet을 보낼 때 outgoing link는?',o:['(u, v)','(u, w)','(u, x)','(u, z)'],a:2,e:'predecessor를 따라가면 u → x → y → z예요. tree에서 첫 링크가 (u, x)라서 forwarding table에도 (u, x)가 들어가요.'},
+{q:'6. u의 이웃이 v, x, w이고 c(u,v)=2, c(u,x)=1, c(u,w)=5, D_v(z)=5, D_x(z)=3, D_w(z)=3이다. D_u(z)와 next hop은?',o:['3, w','4, x','7, v','4, w'],a:1,e:'via v 2+5=7, via x 1+3=4, via w 5+3=8이라서 최솟값은 4예요. 최솟값을 만든 이웃 x가 next hop이에요.'},
+{q:'7. distance vector에서 count-to-infinity가 생기는 상황은?',o:['link cost가 갑자기 좋아질 때','link cost가 갑자기 나빠질 때','새 라우터가 추가될 때','모든 link cost가 1일 때'],a:1,e:'good news travels fast, bad news travels slow예요. 나빠진 소식은 서로 옛날 값을 보고 1씩 올려 가며 핑퐁하느라 느리게 퍼져요.'},
+{q:'8. OSPF는 어떤 방식의 routing protocol일까?',o:['distance vector','link state','inter-AS','application-layer routing'],a:1,e:'OSPF(Open Shortest Path First)는 link state 방식이에요. RIP와 EIGRP가 distance vector예요.'},
+{q:'9. AS 사이(inter-AS)에서 사실상 표준으로 쓰는 routing protocol은?',o:['RIP','OSPF','IS-IS','BGP'],a:3,e:'BGP(Border Gateway Protocol)가 de facto inter-domain routing protocol이에요.'},
+{q:'10. inter-AS routing에서 성능(최단 경로)보다 우선하는 것은?',o:['policy','link speed','hop 수','router 개수'],a:0,e:'서로 다른 관리자들끼리 연결되니까, 누구 traffic을 어디로 통과시킬지 같은 policy가 성능보다 우선해요.'},
+{q:'11. link state에서 라우터 n개가 모두 자기 정보를 broadcast할 때 전체 message complexity는?',o:['O(1)','O(n)','O(n log n)','O(n²)'],a:3,e:'메시지 하나를 퍼뜨리는 데 O(n)번 링크를 건너고, 이걸 라우터 n개가 다 하니까 O(n²)이에요.'},
+{q:'12. link cost가 traffic 양에 따라 바뀔 때 Dijkstra를 반복해서 돌리면 생길 수 있는 문제는?',o:['count-to-infinity','route oscillation','HOL blocking','black-holing'],a:1,e:'한가한 쪽으로 몰리면 그쪽이 붐비고, 다시 계산하면 반대쪽으로 몰리면서 경로가 계속 뒤집혀요. 이게 route oscillation이에요.'}
+];
+var list=root.querySelector('.cwq-list'),score=root.querySelector('.cwq-score'),done={};
+Q.forEach(function(it,i){
+var c=document.createElement('div');c.className='cwq-card';
+var h='<p class="cwq-q">'+it.q+'</p><div>';
+it.o.forEach(function(o,j){h+='<button type="button" class="cwq-op" data-j="'+j+'">'+o+'</button>';});
+h+='</div><button type="button" class="cwq-chk">확인</button><p class="cwq-err"></p><p class="cwq-fb"></p>';
+c.innerHTML=h;list.appendChild(c);
+var sel=null,ops=c.querySelectorAll('.cwq-op'),err=c.querySelector('.cwq-err'),fb=c.querySelector('.cwq-fb'),chk=c.querySelector('.cwq-chk');
+Array.prototype.forEach.call(ops,function(b){b.onclick=function(){
+if(done[i]!==undefined)return;
+Array.prototype.forEach.call(ops,function(x){x.classList.remove('sel')});
+b.classList.add('sel');sel=+b.getAttribute('data-j');err.textContent='';
+}});
+chk.onclick=function(){
+if(done[i]!==undefined)return;
+if(sel===null){err.textContent='보기를 먼저 골라 주세요';return}
+done[i]=(sel===it.a);chk.disabled=true;
+Array.prototype.forEach.call(ops,function(x,j){x.classList.remove('sel');if(j===it.a)x.classList.add('ok');else if(j===sel)x.classList.add('no')});
+fb.innerHTML='<strong style="color:'+(done[i]?'#2e7d4f':'#ca1e08')+'">'+(done[i]?'정답!':'아쉬워요')+'</strong> · '+it.e;
+var n=Object.keys(done).length,s=0;for(var k in done){if(done[k])s++}
+score.textContent=n+'/'+Q.length+'문제 풂 · '+s+'개 정답';
+};
+});
+})();
+</script>
+{% endraw %}
