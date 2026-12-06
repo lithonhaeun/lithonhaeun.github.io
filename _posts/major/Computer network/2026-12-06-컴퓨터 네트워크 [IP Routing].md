@@ -679,15 +679,7 @@ Facebook은 이런 식으로 topology를 직접 설계해서 공개하기도 했
 - <mark class="pink"><strong>multipath:</strong></mark> 스위치와 랙이 촘촘하게 얽혀 있어서 랙 사이에 경로가 여러 개 생겨요. 그래서 throughput도 늘고, 하나가 고장 나도 다른 길로 갈 수 있어요.
 - <mark class="pink"><strong>load balancer:</strong></mark> 바깥에서 들어온 요청을 데이터센터 안의 어느 서버로 보낼지 나눠 주고, 결과를 돌려줘요. 안쪽 구조는 사용자에게 숨겨요. 그래서 <strong>application-layer routing</strong>이라고 불러요. 평소엔 체감 못 하지만, 대규모 웹 서비스를 하려면 이걸 구축하는 것도 큰 일이래요.
 
->클라우드가 중요하다고 다들 그쪽 취업 얘기를 많이 하잖아요. 근데 이런 데이터센터를 **직접 설계하고 구축하는 네트워크 엔지니어**는 소수지만 대우가 좋은 분야래요. 관심 있으면 네트워크나 시스템 쪽 연구실에 문을 두드려 보는 것도 방법이에요!
-{:.tip}
 
-#### ① [Optional] 그 밖의 이야기
-
-여기부터는 대학원 수준 내용이라 이름만 적어 둘게요.
-
-- **protocol innovations:** RDMA over Converged Ethernet(RoCE), ECN을 쓰는 데이터센터용 혼잡 제어(DCTCP, DCQCN), 관련 서비스와 데이터를 같은 랙이나 가까운 랙에 두기
-- **Google ORION:** 데이터센터(Jupiter)와 광역망(B4)을 SDN으로 제어해요. routing protocol 없이 SDN이 직접 관리한대요. "프로토콜은 사라지고 있을까?"라는 질문까지 나와요 👀
 
 ---
 
@@ -720,11 +712,6 @@ Facebook은 이런 식으로 topology를 직접 설계해서 공개하기도 했
 4. **Bellman-Ford equation**으로 다음 값과 next hop 구하기
 5. link state는 flooding, distance vector는 **이웃에게만**
 6. inter-AS는 **policy**가 들어간다
-
-### 고민점
-
-1. oscillation 예시(node 4개, 1·e·1)는 그림만 보고 끝까지 따라가 보진 못했어요. 시간 날 때 직접 손으로 풀어 볼게요 ㅜㅜ
-2. count-to-infinity를 막는 방법(poisoned reverse 같은 것)도 있다는데, 여기서는 안 다뤄서 나중 과제로 남겨둘게요.
 
 ### 다음 글에서 계속~
 
