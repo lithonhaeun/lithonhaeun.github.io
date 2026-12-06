@@ -1,0 +1,58 @@
+{% raw %}
+<div class="cwq" id="cwq-cidr-alloc">
+<style>
+.cwq{margin:1.5em 0;font-family:var(--body,var(--sans));color:var(--text)}
+.cwq .cwq-cond{background:var(--panel);border-left:3px solid var(--red);padding:12px 16px;font-size:14px;line-height:1.8;margin:0 0 1.2em}
+.cwq .cwq-card{border:1px solid rgba(202,30,8,.35);background:#fffdf5;padding:16px 18px;margin:0 0 14px}
+.cwq .cwq-q{font-size:15px;font-weight:700;margin:0 0 10px;line-height:1.6}
+.cwq .cwq-op{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;font-size:14px;line-height:1.5;border:1px solid rgba(142,22,6,.22);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.cwq .cwq-op:hover{border-color:rgba(202,30,8,.55)}
+.cwq .cwq-op.sel{border:1.5px solid var(--red);background:rgba(202,30,8,.06)}
+.cwq .cwq-op.ok{border:1.5px solid #2e7d4f;background:#e6f4ea}
+.cwq .cwq-op.no{border:1.5px solid #ca1e08;background:#fbe3df}
+.cwq .cwq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cwq .cwq-grid .cwq-op{padding:6px}
+.cwq .cwq-grid svg{display:block;width:100%;height:auto}
+.cwq .cwq-chk{margin-top:4px;padding:7px 18px;font-size:14px;background:var(--red);color:var(--bg);border:0;cursor:pointer}
+.cwq .cwq-chk:disabled{opacity:.4;cursor:default}
+.cwq .cwq-err{font-size:13px;color:#ca1e08;margin:6px 0 0;min-height:0}
+.cwq .cwq-fb{font-size:14px;line-height:1.7;margin:8px 0 0}
+.cwq .cwq-score{font-size:15px;font-weight:700;color:var(--ink);margin:4px 0 0}
+@media (max-width:600px){.cwq .cwq-grid{grid-template-columns:1fr}}
+</style>
+<div class="cwq-cond">
+조건: 주소 개수는 2의 거듭제곱 · block의 시작 주소는 block 크기로 나누어떨어짐<br>host ID가 전부 0인 주소(네트워크)와 전부 1인 주소(broadcast)는 호스트에 줄 수 없음
+</div>
+<div class="cwq-list"></div>
+<div class="cwq-score"></div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('cwq-cidr-alloc');
+var Q=[{"q": "1. 130.34.12.64/26을 호스트 수가 같은 subnet 4개로 나누면, 각 subnet의 prefix length는?", "o": ["/27", "/28", "/29", "/30"], "a": 1, "e": "남은 비트가 6개라 주소는 64개예요. 4개로 나누려면 2비트가 더 필요하니 26 + 2 = /28이고, subnet마다 16개씩이에요."}, {"q": "2. 1번에서 나눈 subnet 중 세 번째 subnet의 시작 주소는?", "o": ["130.34.12.80", "130.34.12.96", "130.34.12.100", "130.34.12.112"], "a": 1, "e": "64, 80, 96, 112 순서라 세 번째는 96이에요. 27~28번째 비트가 10인 경우고, 시작 주소 96은 block 크기 16으로 나누어떨어져요."}, {"q": "3. 230.8.24.56/27이 속한 block의 범위는?", "o": ["230.8.24.0 ~ 230.8.24.31", "230.8.24.32 ~ 230.8.24.63", "230.8.24.48 ~ 230.8.24.63", "230.8.24.56 ~ 230.8.24.63"], "a": 1, "e": "/27이면 block 크기가 32예요. 56 = 00111000에서 앞 3비트(001)만 남기면 32라서 32~63이에요. 56~63은 /29일 때 범위예요."}, {"q": "4. 14.24.74.0/24를 앞에서부터 120개, 60개, 10개 순서로 나눌 때, 10개짜리 subnet으로 알맞은 것은?", "o": ["14.24.74.192/29", "14.24.74.192/28", "14.24.74.208/28", "14.24.74.192/27"], "a": 1, "e": "120개는 /25(0~127), 60개는 /26(128~191)이라 다음은 192부터예요. 10개를 담으려면 16개짜리 /28이 딱 맞아요. /29는 8개(호스트 6개)라 모자라고, /27은 32개라 아까워요."}, {"q": "5. host ID가 6비트인 subnet에서 실제로 호스트에 줄 수 있는 주소는 몇 개?", "o": ["62개", "63개", "64개", "30개"], "a": 0, "e": "2^6 = 64개 중 host ID가 전부 0(네트워크 주소)과 전부 1(broadcast)인 두 개를 빼서 62개예요."}, {"q": "6. R2가 200.10.0.0/19, 200.10.32.0/19, 200.10.64.0/19, 200.10.96.0/19를 갖고 있을 때, R1에게 하나로 합쳐 알리는 주소는?", "o": ["200.10.0.0/16", "200.10.0.0/17", "200.10.0.0/18", "200.10.96.0/17"], "a": 1, "e": "/19 block(32개씩) 4개가 0부터 붙어 있으니 128개짜리 하나, 즉 /19에서 2비트를 줄인 /17이에요. 이게 route aggregation(supernetting)이에요."}];
+var list=root.querySelector('.cwq-list'),score=root.querySelector('.cwq-score'),done={};
+Q.forEach(function(it,i){
+var c=document.createElement('div');c.className='cwq-card';
+var h='<p class="cwq-q">'+it.q+'</p><div>';
+it.o.forEach(function(o,j){h+='<button type="button" class="cwq-op" data-j="'+j+'">'+o+'</button>';});
+h+='</div><button type="button" class="cwq-chk">확인</button><p class="cwq-err"></p><p class="cwq-fb"></p>';
+c.innerHTML=h;list.appendChild(c);
+var sel=null,ops=c.querySelectorAll('.cwq-op'),err=c.querySelector('.cwq-err'),fb=c.querySelector('.cwq-fb'),chk=c.querySelector('.cwq-chk');
+Array.prototype.forEach.call(ops,function(b){b.onclick=function(){
+if(done[i]!==undefined)return;
+Array.prototype.forEach.call(ops,function(x){x.classList.remove('sel')});
+b.classList.add('sel');sel=+b.getAttribute('data-j');err.textContent='';
+}});
+chk.onclick=function(){
+if(done[i]!==undefined)return;
+if(sel===null){err.textContent='보기를 먼저 골라 주세요';return}
+done[i]=(sel===it.a);chk.disabled=true;
+Array.prototype.forEach.call(ops,function(x,j){x.classList.remove('sel');if(j===it.a)x.classList.add('ok');else if(j===sel)x.classList.add('no')});
+fb.innerHTML='<strong style="color:'+(done[i]?'#2e7d4f':'#ca1e08')+'">'+(done[i]?'정답!':'아쉬워요')+'</strong> · '+it.e;
+var n=Object.keys(done).length,s=0;for(var k in done){if(done[k])s++}
+score.textContent=n+'/'+Q.length+'문제 풂 · '+s+'개 정답';
+};
+});
+})();
+</script>
+{% endraw %}

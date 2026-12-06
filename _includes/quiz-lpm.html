@@ -1,0 +1,58 @@
+{% raw %}
+<div class="cwq" id="cwq-lpm">
+<style>
+.cwq{margin:1.5em 0;font-family:var(--body,var(--sans));color:var(--text)}
+.cwq .cwq-cond{background:var(--panel);border-left:3px solid var(--red);padding:12px 16px;font-size:14px;line-height:1.8;margin:0 0 1.2em}
+.cwq .cwq-card{border:1px solid rgba(202,30,8,.35);background:#fffdf5;padding:16px 18px;margin:0 0 14px}
+.cwq .cwq-q{font-size:15px;font-weight:700;margin:0 0 10px;line-height:1.6}
+.cwq .cwq-op{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;font-size:14px;line-height:1.5;border:1px solid rgba(142,22,6,.22);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.cwq .cwq-op:hover{border-color:rgba(202,30,8,.55)}
+.cwq .cwq-op.sel{border:1.5px solid var(--red);background:rgba(202,30,8,.06)}
+.cwq .cwq-op.ok{border:1.5px solid #2e7d4f;background:#e6f4ea}
+.cwq .cwq-op.no{border:1.5px solid #ca1e08;background:#fbe3df}
+.cwq .cwq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cwq .cwq-grid .cwq-op{padding:6px}
+.cwq .cwq-grid svg{display:block;width:100%;height:auto}
+.cwq .cwq-chk{margin-top:4px;padding:7px 18px;font-size:14px;background:var(--red);color:var(--bg);border:0;cursor:pointer}
+.cwq .cwq-chk:disabled{opacity:.4;cursor:default}
+.cwq .cwq-err{font-size:13px;color:#ca1e08;margin:6px 0 0;min-height:0}
+.cwq .cwq-fb{font-size:14px;line-height:1.7;margin:8px 0 0}
+.cwq .cwq-score{font-size:15px;font-weight:700;color:var(--ink);margin:4px 0 0}
+@media (max-width:600px){.cwq .cwq-grid{grid-template-columns:1fr}}
+</style>
+<div class="cwq-cond">
+R1의 forwarding table (Destination / Mask / Next hop / Interface)<br>180.70.65.192 /26 – m2 · 180.70.65.128 /25 – m0 · 201.4.22.0 /24 – m3 · 201.4.16.0 /22 – m1 · default – 180.70.65.200 m2
+</div>
+<div class="cwq-list"></div>
+<div class="cwq-score"></div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('cwq-lpm');
+var Q=[{"q": "1. 목적지가 180.70.65.140인 packet은 어느 interface로 나갈까?", "o": ["m0", "m1", "m2", "m3"], "a": 0, "e": "/26(192)은 앞 2비트 11 vs 10으로 불일치, /25(128)는 앞 1비트 1 = 1로 일치해요. 가장 긴 매칭이 /25라 m0예요."}, {"q": "2. 목적지가 201.4.22.35인 packet은?", "o": ["m0", "m1", "m2", "m3"], "a": 3, "e": "201.4.22.0/24는 세 옥텟이 맞아 24비트 일치, 201.4.16.0/22는 세 번째 옥텟 앞 6비트가 000101 vs 000100으로 불일치예요. 그래서 m3예요."}, {"q": "3. 목적지가 201.4.18.10인 packet은?", "o": ["m1", "m3", "m2 (default)", "버려진다"], "a": 0, "e": "/22 block 201.4.16.0은 201.4.16.0 ~ 201.4.19.255까지예요. 18 = 00010010이라 앞 6비트 000100이 맞아서 m1이에요. /24(201.4.22.0)와는 세 번째 옥텟이 달라요."}, {"q": "4. 목적지가 180.70.65.100인 packet은?", "o": ["m0", "m2 (180.70.65.192/26)", "m2 (default, next hop 180.70.65.200)", "m3"], "a": 2, "e": "100 = 01100100이라 /25(128~255)에도 /26(192~255)에도 안 들어가요. 앞 세 옥텟이 같아도 낚이면 안 돼요! 남는 건 /0인 default라서 next hop 180.70.65.200으로, m2로 나가요."}, {"q": "5. 목적지가 180.70.65.200인 packet은?", "o": ["m0, direct", "m2, direct", "m2, next hop 180.70.65.200", "default"], "a": 1, "e": "200 = 11001000이라 /26(192~255)에 들어가고, /25에도 들어가지만 /26이 더 길어요. 직접 붙은 네트워크라 next hop 없이 m2로 바로 보내요. (그림에서 이 주소는 default router의 랜카드 주소이기도 해요.)"}, {"q": "6. 같은 길이로 여러 엔트리가 동시에 매칭되면 대부분의 구현은 어떻게 할까?", "o": ["가장 짧은 prefix를 고른다", "먼저 찾은 엔트리(first entry)를 쓴다", "packet을 버린다", "항상 default로 보낸다"], "a": 1, "e": "강의자료 내용으로는 대부분 first entry를 쓰고, 그중 하나를 골라 load balancing을 하는 구현도 있어요."}, {"q": "7. forwarding table만 보고 토폴로지를 그릴 때, next hop 라우터와 그 뒤의 목적지 네트워크 사이는 어떻게 그려야 할까?", "o": ["바로 선으로 연결한다", "R1에 직접 붙인다", "모르는 구간이라 구름으로 그린다", "그리지 않는다"], "a": 2, "e": "R1이 가진 정보로는 next hop 라우터 뒤가 어떻게 생겼는지 몰라요. 바로 붙어 있을 수도, 아닐 수도 있어서 구름으로 그리는 게 정답이에요."}];
+var list=root.querySelector('.cwq-list'),score=root.querySelector('.cwq-score'),done={};
+Q.forEach(function(it,i){
+var c=document.createElement('div');c.className='cwq-card';
+var h='<p class="cwq-q">'+it.q+'</p><div>';
+it.o.forEach(function(o,j){h+='<button type="button" class="cwq-op" data-j="'+j+'">'+o+'</button>';});
+h+='</div><button type="button" class="cwq-chk">확인</button><p class="cwq-err"></p><p class="cwq-fb"></p>';
+c.innerHTML=h;list.appendChild(c);
+var sel=null,ops=c.querySelectorAll('.cwq-op'),err=c.querySelector('.cwq-err'),fb=c.querySelector('.cwq-fb'),chk=c.querySelector('.cwq-chk');
+Array.prototype.forEach.call(ops,function(b){b.onclick=function(){
+if(done[i]!==undefined)return;
+Array.prototype.forEach.call(ops,function(x){x.classList.remove('sel')});
+b.classList.add('sel');sel=+b.getAttribute('data-j');err.textContent='';
+}});
+chk.onclick=function(){
+if(done[i]!==undefined)return;
+if(sel===null){err.textContent='보기를 먼저 골라 주세요';return}
+done[i]=(sel===it.a);chk.disabled=true;
+Array.prototype.forEach.call(ops,function(x,j){x.classList.remove('sel');if(j===it.a)x.classList.add('ok');else if(j===sel)x.classList.add('no')});
+fb.innerHTML='<strong style="color:'+(done[i]?'#2e7d4f':'#ca1e08')+'">'+(done[i]?'정답!':'아쉬워요')+'</strong> · '+it.e;
+var n=Object.keys(done).length,s=0;for(var k in done){if(done[k])s++}
+score.textContent=n+'/'+Q.length+'문제 풂 · '+s+'개 정답';
+};
+});
+})();
+</script>
+{% endraw %}
