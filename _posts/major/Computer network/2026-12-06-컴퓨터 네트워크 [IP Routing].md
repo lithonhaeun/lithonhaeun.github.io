@@ -38,9 +38,9 @@ IP forwarding을 볼 때 라우터는 forwarding table만 보고 packet을 내�
 
 이 표를 채우는 방법은 크게 세 가지예요.
 
-- <mark class="pink">**수동 설정:**</mark> 관리자가 직접 한 줄씩 적는 거예요. 라우터가 두세 개뿐이면 이걸로도 충분해요.
-- <mark class="pink">**라우터끼리 정보 교환:**</mark> 라우터들이 서로 대화하면서 각자 표를 계산해요. 이번 글에서 볼 게 이거예요!
-- <mark class="pink">**SDN**</mark>(software-defined networking): 중앙에서 한꺼번에 계산해서 라우터들에게 내려 보내요. 요즘 데이터센터에서 많이 쓰는 방식이에요.
+- <mark class="pink"><strong>수동 설정:</strong></mark> 관리자가 직접 한 줄씩 적는 거예요. 라우터가 두세 개뿐이면 이걸로도 충분해요.
+- <mark class="pink"><strong>라우터끼리 정보 교환:</strong></mark> 라우터들이 서로 대화하면서 각자 표를 계산해요. 이번 글에서 볼 게 이거예요!
+- <mark class="pink"><strong>SDN</strong></mark>(software-defined networking): 중앙에서 한꺼번에 계산해서 라우터들에게 내려 보내요. 요즘 데이터센터에서 많이 쓰는 방식이에요.
 
 ---
 
@@ -49,7 +49,7 @@ IP forwarding을 볼 때 라우터는 forwarding table만 보고 packet을 내�
 > Routing protocol goal: determine "good" paths (equivalently, routes), from sending hosts to receiving host, through network of routers
 
 라우팅 프로토콜의 목표는 <mark class="mint">보내는 호스트에서 받는 호스트까지, 라우터들을 거쳐 가는 "좋은" 경로를 정하는 것</mark>이에요.<br>
-여기서 <mark class="pink">**path**</mark>는 packet이 지나가는 라우터들의 순서예요.
+여기서 <mark class="pink"><strong>path</strong></mark>는 packet이 지나가는 라우터들의 순서예요.
 
 근데 "좋은" 경로라는 게 생각보다 애매해요.<br>
 길 찾기 앱을 떠올려 보면, 어떤 사람은 무조건 최단 거리가 좋고, 어떤 사람은 대중교통으로 편하게 가는 길이 좋잖아요.
@@ -66,9 +66,9 @@ IP forwarding을 볼 때 라우터는 forwarding table만 보고 packet을 내�
 
 ![Graph abstraction: 라우터는 node, 링크는 edge](/assets/img/major/computer-network/2026-12-06-컴퓨터-네트워크-ip-routing/ip-routing-2.png)
 
-- <mark class="pink">**node**</mark>(vertex) = 라우터
-- <mark class="pink">**edge**</mark> = 라우터와 라우터를 직접 잇는 링크
-- <mark class="pink">**link cost**</mark> c(a,b) = 그 링크로 packet을 보낼 때 드는 비용
+- <mark class="pink"><strong>node</strong></mark>(vertex) = 라우터
+- <mark class="pink"><strong>edge</strong></mark> = 라우터와 라우터를 직접 잇는 링크
+- <mark class="pink"><strong>link cost</strong></mark> c(a,b) = 그 링크로 packet을 보낼 때 드는 비용
 
 직접 연결이 없으면 cost는 **무한대**(∞)예요. 그림에서 u와 z는 직접 이어져 있지 않으니까 c(u,z) = ∞예요.
 
@@ -103,13 +103,13 @@ cost는 **network operator**(관리자)가 정해요. 예를 들면 이래요.
 
 <mark class="mint">라우팅 문제를 풀 때 모은 정보가 완전한가, 아닌가</mark>로 나눠요.
 
-- <mark class="pink">**global**</mark>: 모든 라우터가 전체 topology와 link cost를 다 알고 있다고 가정하고 최적 경로를 계산해요.
+- <mark class="pink"><strong>global</strong></mark>: 모든 라우터가 전체 topology와 link cost를 다 알고 있다고 가정하고 최적 경로를 계산해요.
   - 각 라우터가 자기 링크 정보를 다른 라우터들에게 **flooding**해요. 홍수 나듯이 쫙 뿌려 버리는 거예요.
-  - 링크 상태(link state)를 뿌린다고 해서 <mark class="pink">**link state 알고리즘**</mark>이라고 불러요.
+  - 링크 상태(link state)를 뿌린다고 해서 <mark class="pink"><strong>link state 알고리즘</strong></mark>이라고 불러요.
   - 정보를 정확하게 모으는 데 초기 비용이 들지만, 그렇게 세팅한 값은 최적 경로를 담고 있어요.
-- <mark class="pink">**decentralized**</mark>: 처음엔 바로 붙어 있는 이웃까지의 cost만 알아요.
+- <mark class="pink"><strong>decentralized</strong></mark>: 처음엔 바로 붙어 있는 이웃까지의 cost만 알아요.
   - 그래도 자기가 아는 범위 안에서 "어디까지 가는 데 얼마쯤"이라는 거리 추정값을 갖고 있어요. 이걸 이웃과 주고받으면서 반복해서 고쳐 나가요.
-  - 이 거리 추정값 묶음을 **distance vector**라고 해서, <mark class="pink">**distance vector 알고리즘**</mark>이라고 불러요.
+  - 이 거리 추정값 묶음을 **distance vector**라고 해서, <mark class="pink"><strong>distance vector 알고리즘</strong></mark>이라고 불러요.
 
 대표 알고리즘도 같이 외워 두면 좋아요.
 
@@ -126,8 +126,8 @@ Bellman-Ford도 최단 경로로 유명하지만, 이렇게 **분산(decentraliz
 <mark class="mint">link cost와 경로가 얼마나 빨리 바뀌는가</mark>로 나눠요.<br>
 경로를 계산하는 동안 상황이 바뀌어 버리면, 다 계산했을 땐 이미 쓸모없는 답일 수도 있잖아요.
 
-- <mark class="pink">**static**</mark>: 경로가 천천히 바뀐다고 가정해요. 예를 들어 "하루에 한 번만 다시 계산하자"는 건, 하루 정도로는 경로가 별로 안 바뀐다고 판단한 거예요.
-- <mark class="pink">**dynamic**</mark>: 경로가 자주 바뀌어요. 드론 편대로 만든 military network나 차량끼리 만든 네트워크처럼 기기가 계속 움직이면 최적 경로도 시시각각 바뀌어요. 그래서 주기적으로, 또는 link cost가 바뀔 때마다 빠르게 대응해야 해요.
+- <mark class="pink"><strong>static</strong></mark>: 경로가 천천히 바뀐다고 가정해요. 예를 들어 "하루에 한 번만 다시 계산하자"는 건, 하루 정도로는 경로가 별로 안 바뀐다고 판단한 거예요.
+- <mark class="pink"><strong>dynamic</strong></mark>: 경로가 자주 바뀌어요. 드론 편대로 만든 military network나 차량끼리 만든 네트워크처럼 기기가 계속 움직이면 최적 경로도 시시각각 바뀌어요. 그래서 주기적으로, 또는 link cost가 바뀔 때마다 빠르게 대응해야 해요.
 
 >Dijkstra와 Bellman-Ford는 학부 수준에서 보는 대표 예시일 뿐이에요. 네트워크 경로 최적화는 엄청 넓은 분야라서, 이런 **큰 틀이 있다**는 것만큼은 꼭 기억하기!
 {:.note}
@@ -150,14 +150,14 @@ Bellman-Ford도 최단 경로로 유명하지만, 이렇게 **분산(decentraliz
 
 현실 인터넷에서 꼭 풀어야 하는 문제는 두 가지예요.
 
-- <mark class="pink">**scale:**</mark> 목적지가 수십억 개예요. 표에 다 담을 수도 없고, 표를 주고받는 것만으로 링크가 마비될 거예요. 그래서 라우팅 테이블에는 호스트 하나하나가 아니라 **네트워크 주소**를 담는다고 했었죠(CIDR).
-- <mark class="pink">**administrative autonomy:**</mark> 인터넷은 **network of networks**예요. 네트워크마다 운영자가 따로 있고, 각자 자기가 생각하는 최적의 라우팅이 있어요. 이게 서로 충돌할 수밖에 없는데, 적어도 <mark class="mint">자기 영역 안에서 어떻게 라우팅할지는 존중</mark>해 줘야 해요.
+- <mark class="pink"><strong>scale:</strong></mark> 목적지가 수십억 개예요. 표에 다 담을 수도 없고, 표를 주고받는 것만으로 링크가 마비될 거예요. 그래서 라우팅 테이블에는 호스트 하나하나가 아니라 <strong>네트워크 주소</strong>를 담는다고 했었죠(CIDR).
+- <mark class="pink"><strong>administrative autonomy:</strong></mark> 인터넷은 <strong>network of networks</strong>예요. 네트워크마다 운영자가 따로 있고, 각자 자기가 생각하는 최적의 라우팅이 있어요. 이게 서로 충돌할 수밖에 없는데, 적어도 <mark class="mint">자기 영역 안에서 어떻게 라우팅할지는 존중</mark>해 줘야 해요.
 
 ---
 
 ### 2-2. Autonomous system (AS)
 
-이 두 문제를 풀려고 나온 개념이 <mark class="pink">**autonomous system**</mark>(AS, 자율 시스템)이에요. domain이라고도 불러요.
+이 두 문제를 풀려고 나온 개념이 <mark class="pink"><strong>autonomous system</strong></mark>(AS, 자율 시스템)이에요. domain이라고도 불러요.
 
 > aggregate routers into regions known as "autonomous systems" (AS) (a.k.a. "domains")
 
@@ -165,9 +165,9 @@ Bellman-Ford도 최단 경로로 유명하지만, 이렇게 **분산(decentraliz
 
 ![Autonomous system: 라우터를 관리 단위로 묶는다](/assets/img/major/computer-network/2026-12-06-컴퓨터-네트워크-ip-routing/ip-routing-6.png)
 
-- <mark class="pink">**intra-AS routing**</mark>(intra-domain): **같은 AS 안**의 라우터끼리 하는 라우팅이에요. AS 안의 라우터는 모두 같은 intra-domain 프로토콜을 써야 하고, AS가 다르면 다른 프로토콜을 써도 돼요.
-- <mark class="pink">**inter-AS routing**</mark>(inter-domain): **AS와 AS 사이**의 라우팅이에요. 자치 영역들이 모여서 결국 인터넷이라는 커뮤니티를 이루니까, 도메인끼리 어떻게 길을 찾을지도 정해야 해요.
-- <mark class="pink">**gateway router**</mark>: 자기 AS의 **가장자리**에 있으면서 다른 AS의 라우터와 링크로 연결된 라우터예요. 그래서 inter-AS routing이랑 intra-AS routing을 둘 다 해요.
+- <mark class="pink"><strong>intra-AS routing</strong></mark>(intra-domain): <strong>같은 AS 안</strong>의 라우터끼리 하는 라우팅이에요. AS 안의 라우터는 모두 같은 intra-domain 프로토콜을 써야 하고, AS가 다르면 다른 프로토콜을 써도 돼요.
+- <mark class="pink"><strong>inter-AS routing</strong></mark>(inter-domain): <strong>AS와 AS 사이</strong>의 라우팅이에요. 자치 영역들이 모여서 결국 인터넷이라는 커뮤니티를 이루니까, 도메인끼리 어떻게 길을 찾을지도 정해야 해요.
+- <mark class="pink"><strong>gateway router</strong></mark>: 자기 AS의 <strong>가장자리</strong>에 있으면서 다른 AS의 라우터와 링크로 연결된 라우터예요. 그래서 inter-AS routing이랑 intra-AS routing을 둘 다 해요.
 
 >IP forwarding에서 default router를 gateway라고도 불렀었죠? AS 관점에서는 <mark class="mint">AS 바깥으로 나가는 경계의 라우터</mark>를 gateway router라고 부른다는 것도 알아 두기!
 {:.tip}
@@ -237,7 +237,7 @@ inter-AS routing은 <mark class="mint">서로 다른 문화를 가진 집단끼�
 ### 2-5. Intra-AS routing 프로토콜
 
 intra-AS routing에서는 Dijkstra나 Bellman-Ford 같은 알고리즘을 관리자가 골라서 돌려요.<br>
-근데 라우터끼리 정보를 주고받으려면 알고리즘만으로는 안 되고, 정해진 형식으로 대화해야겠죠? 이걸 <mark class="pink">**routing protocol**</mark>이라고 해요.
+근데 라우터끼리 정보를 주고받으려면 알고리즘만으로는 안 되고, 정해진 형식으로 대화해야겠죠? 이걸 <mark class="pink"><strong>routing protocol</strong></mark>이라고 해요.
 
 ![정보를 누구에게 뿌리나: link state vs distance vector](/assets/img/major/computer-network/2026-12-06-컴퓨터-네트워크-ip-routing/ip-routing-10.png)
 
@@ -259,7 +259,7 @@ Cisco는 네트워크 장비 쪽에서 거의 최고봉인 회사예요. 실무�
 
 ### 2-6. Inter-AS routing 프로토콜: BGP
 
-AS 사이에서는 <mark class="pink">**BGP**</mark>(Border Gateway Protocol)가 사실상(de facto) 전 세계 표준이에요.<br>
+AS 사이에서는 <mark class="pink"><strong>BGP</strong></mark>(Border Gateway Protocol)가 사실상(de facto) 전 세계 표준이에요.<br>
 "인터넷을 하나로 붙여 주는 접착제"라고 불릴 정도예요.
 
 BGP로 AS는 이런 걸 할 수 있어요.
@@ -286,9 +286,9 @@ eBGP, iBGP의 자세한 동작은 여기서는 따로 다루지 않을게요.
 
 Dijkstra 기반 link state routing은 이런 특징이 있어요.
 
-- <mark class="pink">**centralized:**</mark> 네트워크 topology와 link cost를 **모든 node가 정확하게 안다**고 가정해요. link state broadcast로 모든 node가 같은 정보를 가져요. 각 라우터는 같은 visibility를 갖고 같은 알고리즘을 돌려서 경로를 정해요.
-- 한 node(**source**)에서 다른 모든 node까지의 <mark class="pink">**least-cost path**</mark>를 계산해요. 그 결과가 곧 그 node의 forwarding table이 돼요.
-- <mark class="pink">**iterative:**</mark> <mark>k번 반복하면 k개 목적지까지의 least-cost path가 확정돼요.</mark> 이 성질 기억해 두기!
+- <mark class="pink"><strong>centralized:</strong></mark> 네트워크 topology와 link cost를 <strong>모든 node가 정확하게 안다</strong>고 가정해요. link state broadcast로 모든 node가 같은 정보를 가져요. 각 라우터는 같은 visibility를 갖고 같은 알고리즘을 돌려서 경로를 정해요.
+- 한 node(**source**)에서 다른 모든 node까지의 <mark class="pink"><strong>least-cost path</strong></mark>를 계산해요. 그 결과가 곧 그 node의 forwarding table이 돼요.
+- <mark class="pink"><strong>iterative:</strong></mark> <mark>k번 반복하면 k개 목적지까지의 least-cost path가 확정돼요.</mark> 이 성질 기억해 두기!
 
 path의 cost는 path를 이루는 링크들의 cost를 다 더한 값이에요.
 
@@ -408,7 +408,7 @@ z로 가는 경로를 거꾸로 따라가 볼게요.
 
 그래서 **u → x → y → z**, cost는 4예요.
 
-predecessor를 화살표로 그리면 항상 **tree** 모양이 나와요. 이걸 <mark class="pink">**least-cost-path tree**</mark>라고 해요.<br>
+predecessor를 화살표로 그리면 항상 **tree** 모양이 나와요. 이걸 <mark class="pink"><strong>least-cost-path tree</strong></mark>라고 해요.<br>
 그리고 u 입장에서는 결국 v 아니면 x 중 하나로 보내야 하잖아요?<br>
 <mark>tree에서 각 목적지로 가는 첫 번째 링크</mark>를 적으면 그대로 forwarding table이에요. v만 (u,v)로 바로 가고, 나머지는 전부 (u,x)로 보내요.
 
@@ -422,7 +422,7 @@ predecessor를 화살표로 그리면 항상 **tree** 모양이 나와요. 이�
 #### ① Algorithm complexity
 
 node가 n개면 최대 n번 반복하고, 매번 N'에 없는 node 중 제일 작은 걸 찾아야 해요.<br>
-그래서 비교가 n(n+1)/2번, 최악의 경우 <mark class="pink">**O(n²)**</mark>이에요.
+그래서 비교가 n(n+1)/2번, 최악의 경우 <mark class="pink"><strong>O(n²)</strong></mark>이에요.
 
 실제로는 이렇게 구현하는 경우가 별로 없고, priority queue를 쓰면 `O(n log n)`까지 줄일 수 있어요.
 
@@ -432,7 +432,7 @@ node가 n개면 최대 n번 반복하고, 매번 N'에 없는 node 중 제일 �
 #### ② Message complexity
 
 알고리즘으로 보면 time complexity가 중요하지만, 네트워크에서는 <mark class="mint">알고리즘을 돌리려고 주고받는 메시지도 비용</mark>이에요.<br>
-그래서 메시지 개수를 세는 <mark class="pink">**message complexity**</mark>로도 분석해요.
+그래서 메시지 개수를 세는 <mark class="pink"><strong>message complexity</strong></mark>로도 분석해요.
 
 - link state는 각 라우터가 자기 link state 정보를 다른 n개 라우터에게 broadcast해야 해요.
 - broadcast를 잘 구현하면(예를 들어 tree를 미리 만들어 두고 정해진 길로 뿌리면) 메시지 하나를 퍼뜨리는 데 `O(n)`번 링크를 건너요.
@@ -457,7 +457,7 @@ bandwidth로 cost를 정하면 링크 용량은 고정이니까 괜찮아요.<br
 
 ![Route oscillation: link cost가 traffic 양에 따라 바뀌면](/assets/img/major/computer-network/2026-12-06-컴퓨터-네트워크-ip-routing/ip-routing-14.png)
 
-이런 상황에서 Dijkstra를 반복해서 돌리면 <mark class="pink">**route oscillation**</mark>이 생길 수 있어요.
+이런 상황에서 Dijkstra를 반복해서 돌리면 <mark class="pink"><strong>route oscillation</strong></mark>이 생길 수 있어요.
 
 1. 한가한 경로가 보여서 다들 그쪽으로 방향을 바꿔요.
 2. 그러면 그쪽이 붐벼서 cost가 올라가요.
@@ -526,8 +526,8 @@ distance vector는 쉬워요. Dijkstra보다도 훨씬 쉬워요!<br>
 
 이 방식은 이런 성질이 있어요.
 
-- <mark class="pink">**iterative, asynchronous:**</mark> 내 링크 cost가 바뀌거나 이웃에게서 DV 메시지가 오면 그때 한 번씩 계산해요. 모두가 박자를 맞출 필요가 없어요.
-- <mark class="pink">**distributed, self-stopping:**</mark> 내 DV가 바뀔 때만 이웃에게 알리고, 이웃도 필요할 때만 또 알려요. <mark>알림이 안 오면 아무것도 안 해요.</mark> 그래서 알아서 멈춰요.
+- <mark class="pink"><strong>iterative, asynchronous:</strong></mark> 내 링크 cost가 바뀌거나 이웃에게서 DV 메시지가 오면 그때 한 번씩 계산해요. 모두가 박자를 맞출 필요가 없어요.
+- <mark class="pink"><strong>distributed, self-stopping:</strong></mark> 내 DV가 바뀔 때만 이웃에게 알리고, 이웃도 필요할 때만 또 알려요. <mark>알림이 안 오면 아무것도 안 해요.</mark> 그래서 알아서 멈춰요.
 
 #### ② 정보는 한 hop씩 퍼진다
 
@@ -577,7 +577,7 @@ x–y 링크 cost가 4 → **60**으로 확 나빠졌다고 해볼게요.
 근데 z가 말한 5는 원래 **y를 거쳐서** 간 값이었어요. 둘이 서로를 보고 있는 거예요!<br>
 z의 값이 직접 링크 cost 50을 넘어설 때까지 이 핑퐁이 **44번**이나 이어져요. 아따 길다!
 
-이게 <mark class="pink">**count-to-infinity problem**</mark>이에요.<br>
+이게 <mark class="pink"><strong>count-to-infinity problem</strong></mark>이에요.<br>
 알고리즘에 "경로가 나빠졌다"는 걸 빠르게 반영하는 부분이 없어서 생기는 문제예요.<br>
 교통사고가 났는데 그걸 모르는 사람들이 예전에 빨랐던 길로 계속 몰려가는 거랑 비슷해요.
 
@@ -668,7 +668,7 @@ core router는 보통 <mark>한 대만 두지 않고 두 대를 둬요.</mark> �
 ![데이터센터 네트워크: 랙 → TOR → Tier-2 → Tier-1 → border](/assets/img/major/computer-network/2026-12-06-컴퓨터-네트워크-ip-routing/ip-routing-19.png)
 
 - **server rack:** 랙 하나에 서버(blade) 20~40대
-- <mark class="pink">**TOR**</mark>(Top of Rack) **switch:** 랙마다 위에 한 대씩. 랙 안의 서버끼리 Ethernet으로 이어 줘요(100G~400G).
+- <mark class="pink"><strong>TOR</strong></mark>(Top of Rack) <strong>switch:</strong> 랙마다 위에 한 대씩. 랙 안의 서버끼리 Ethernet으로 이어 줘요(100G~400G).
 - **Tier-2 switch:** 아래 TOR 16개 정도를 연결
 - **Tier-1 switch:** 아래 Tier-2 16개 정도를 연결
 - **border router:** 데이터센터 바깥과 연결
@@ -676,8 +676,8 @@ core router는 보통 <mark>한 대만 두지 않고 두 대를 둬요.</mark> �
 보면 거의 다 **스위치**예요. <mark>내부 통신이 엄청 많다</mark>고 가정하고 설계한 거예요.<br>
 Facebook은 이런 식으로 topology를 직접 설계해서 공개하기도 했어요(F16).
 
-- <mark class="pink">**multipath:**</mark> 스위치와 랙이 촘촘하게 얽혀 있어서 랙 사이에 경로가 여러 개 생겨요. 그래서 throughput도 늘고, 하나가 고장 나도 다른 길로 갈 수 있어요.
-- <mark class="pink">**load balancer:**</mark> 바깥에서 들어온 요청을 데이터센터 안의 어느 서버로 보낼지 나눠 주고, 결과를 돌려줘요. 안쪽 구조는 사용자에게 숨겨요. 그래서 **application-layer routing**이라고 불러요. 평소엔 체감 못 하지만, 대규모 웹 서비스를 하려면 이걸 구축하는 것도 큰 일이래요.
+- <mark class="pink"><strong>multipath:</strong></mark> 스위치와 랙이 촘촘하게 얽혀 있어서 랙 사이에 경로가 여러 개 생겨요. 그래서 throughput도 늘고, 하나가 고장 나도 다른 길로 갈 수 있어요.
+- <mark class="pink"><strong>load balancer:</strong></mark> 바깥에서 들어온 요청을 데이터센터 안의 어느 서버로 보낼지 나눠 주고, 결과를 돌려줘요. 안쪽 구조는 사용자에게 숨겨요. 그래서 <strong>application-layer routing</strong>이라고 불러요. 평소엔 체감 못 하지만, 대규모 웹 서비스를 하려면 이걸 구축하는 것도 큰 일이래요.
 
 >클라우드가 중요하다고 다들 그쪽 취업 얘기를 많이 하잖아요. 근데 이런 데이터센터를 **직접 설계하고 구축하는 네트워크 엔지니어**는 소수지만 대우가 좋은 분야래요. 관심 있으면 네트워크나 시스템 쪽 연구실에 문을 두드려 보는 것도 방법이에요!
 {:.tip}
