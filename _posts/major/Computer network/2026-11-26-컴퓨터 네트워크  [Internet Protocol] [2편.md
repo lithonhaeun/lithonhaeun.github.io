@@ -13,7 +13,7 @@ description: "CIDR와 주소 할당, route aggregation부터 라우터 내부, I
 
 IP 파트는 내용이 많아서 두 편으로 나눴는데, 이번 편이 훨씬 길어요.<br>
 주소를 나누는 방법부터 라우터 안에서 packet이 어떻게 길을 찾는지까지 다 들어 있거든요.<br>
-아따 길다! 그래도 하나씩 해봅시다.
+그래도 하나씩 해봅시다. (아자 아자)
 
 이번 글의 흐름은 이래요.
 
@@ -21,11 +21,10 @@ IP 파트는 내용이 많아서 두 편으로 나눴는데, 이번 편이 훨�
 2. **Part 2 — What's Inside a Router:** control plane과 data plane, input port, queueing, longest prefix matching
 3. **Part 3 — IP Forwarding:** direct·indirect delivery, forwarding 기법, 호스트와 라우터의 datagram 처리, 예제 4개
 4. **Part 4 — Network Address Translation (NAT):** 사설 IP, 포트 번호로 주소 바꾸기, 장점과 논란
-5. **Part 5 — IPv6 Tunneling [Optional]:** 시험엔 안 나오지만 개념만
 
 라우터끼리 경로 정보를 주고받는 **IP routing**은 내용이 어려워서 나중에 따로 정리할게요.
 
->그림은 한 장에 핵심 하나씩 담아서 새로 그렸고, 문제들은 클로드한테 내달라고 부탁한 거예요!
+>그림은 한 장에 핵심 하나씩 담아서 클로드 그렸고, 문제들도 클로드한테 내달라고 부탁한 거예요!
 
 ---
 
