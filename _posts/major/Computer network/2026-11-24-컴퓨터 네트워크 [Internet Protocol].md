@@ -62,9 +62,9 @@ description: "네트워크 계층 개론부터 IPv4·IPv6 헤더, fragmentation,
 앞으로 네트워크 계층의 대표 기능을 말해 보라고 하면, 
 **forwarding과 routing** 인데요.
 
-- <mark class="pink">**Forwarding:**</mark> 라우터 한 대 안에서 일어나는 일
+- <mark class="pink"><strong>Forwarding:</strong></mark> 라우터 한 대 안에서 일어나는 일
   - 라우터의 input link로 들어온 packet을 알맞은 output link로 옮기는 거예요. 앞에서 말한 라우터의 두 번째 관점 그대로죠.
-- <mark class="pink">**Routing:**</mark> 라우터 한 대 안에서 일어나는 일
+- <mark class="pink"><strong>Routing:</strong></mark> 라우터 한 대 안에서 일어나는 일
   - source에서 destination까지 packet이 갈 경로를 정하는 거예요. 이걸 위한 알고리즘이 routing algorithm이에요.
 
 **교통 네트워크로 비유해 볼게요.**<br>
@@ -86,12 +86,12 @@ forwarding은 일종의 **교차로**예요. 교차로 신호등은 직진할지
 
 ![Data plane과 control plane](/assets/img/major/computer-network/2026-11-24-컴퓨터-네트워크-internet-protocol/internet-protocol-3.png)
 
-<mark class="pink">**Data plane**</mark>(데이터 평면)은 라우터 혼자, 지역적으로 동작하는 기능이에요(local, per-router function).<br>
+<mark class="pink"><strong>Data plane</strong></mark>(데이터 평면)은 라우터 혼자, 지역적으로 동작하는 기능이에요(local, per-router function).<br>
 도착한 packet을 처리하는 것과 관련이 많아서 데이터 평면이라고 불러요.<br>
 
 
 
-<mark class="pink">**Control plane**</mark>(제어 평면)은 라우터와 라우터가 서로 정보를 나누면서 동작해야 하는 부분이에요.<br>
+<mark class="pink"><strong>Control plane</strong></mark>(제어 평면)은 라우터와 라우터가 서로 정보를 나누면서 동작해야 하는 부분이에요.<br>
 전체 네트워크 상태를 모르면 어디가 혼잡한지, 이쪽 경로로 갈 수 있는지 알 수가 없으니까 제어를 잘할 수 없겠죠?<br>
 그래서 숲을 보는 로직, 즉 **network-wide logic**을 다뤄요. source host에서 destination host까지의 end-end path를 라우터들 사이에서 어떻게 정할지 결정해요.
 
@@ -132,7 +132,7 @@ routing algorithm을 각 라우터에 구현해서, 라우터마다 따로 경�
 
 그 계산 결과를 정리해 둔 게 테이블이에요.<br>
 첫 번째 열에는 목적지 주소 값이, 두 번째 열에는 output port가 정리되어 있어요. (그림은 4비트로 단순화했고, 실제로는 주소 하나하나가 아니라 주소 범위 단위로 적어요.)<br>
-이 라우터 안에서 input에서 output으로 전달하는 기능이니까 forwarding이라는 이름을 붙여서 <mark class="pink">**local forwarding table**</mark>이라고 불러요.
+이 라우터 안에서 input에서 output으로 전달하는 기능이니까 forwarding이라는 이름을 붙여서 <mark class="pink"><strong>local forwarding table</strong></mark>이라고 불러요.
 
 테이블이 만들어지면 라우터는 그걸 보고 **엄청 빠르게** packet을 분류해서 출력 포트로 내보내요.<br>
 <mark class="mint">빠르다는 걸 강조하는 이유는, packet이 올 때마다 routing algorithm을 돌릴 수는 없기 때문이에요.</mark> 시간이 어마어마하게 걸리거든요.<br>
@@ -202,7 +202,7 @@ SDN은 2000년대 초반에 처음 제안됐는데, 유연한 건 좋지만 일�
 
 **Flow에 대한 서비스 :** 우리가 네트워크를 쓸 때 packet 한두 개만 주고받진 않잖아요. 수백, 수천, 수만 개를 주고받으니까 하나로 묶어서 서비스를 주는 게 나을 때가 많아요.<br>
 비디오를 보는데 packet마다 서비스를 다르게 설정하면 좀 이상하겠죠? 비디오를 보는 한 세션 동안의 서비스를 보장받고 싶을 거예요.<br>
-이렇게 묶인 datagram을 <mark class="pink">**flow**</mark>라고 해요.
+이렇게 묶인 datagram을 <mark class="pink"><strong>flow</strong></mark>라고 해요.
 
 보통 네트워크 flow는 <mark class="mint">source와 destination이 정해진 packet들의 묶음</mark>이에요. TCP라면 포트 번호로 정해진 데이터가 오가는 걸 하나의 bidirectional flow로 볼 수 있어요.<br>
 flow에 대한 서비스로는 이런 게 있어요.
@@ -219,7 +219,7 @@ flow 단위로 약속할 수 있는 것들은 이래요.
 방금 말한 것을 best effort라고하는데요. 목적지 도착, 타이밍과 순서, 대역폭 보장을 다 안하는 겁니다.
 
 그런데 이런 기술이 돈이 된다는 걸 알면 경영·경제 쪽 사람들이 달려들어서 상품으로 만들려고 하겠죠?<br>
-그때 이쪽 동네로 들어온 말이 <mark class="pink">**Quality of Service**</mark>(QoS)예요.<br>
+그때 이쪽 동네로 들어온 말이 <mark class="pink"><strong>Quality of Service</strong></mark>(QoS)예요.<br>
 네트워크가 주는 재화가 서비스가 되는 거고, 이 서비스를 어느 수준까지 해서 팔지 계약서에 쓰려고 만든 단어예요.
 
 >QoS는 보통 **o를 소문자로** 써요. QOS라고 다 대문자로 쓰는 사람도 있지만 가급적 Q, o, S로 써 주세요!
@@ -243,8 +243,8 @@ flow 단위로 약속할 수 있는 것들은 이래요.
 매일 쓰는 현금인출기(automated teller machine) 아니에요ㅎㅎ 지금은 인터넷과의 경쟁에서 져서 사라졌어요.<br>
 그래도 통신사들이 이걸 만들면서 네트워크 계층 서비스 모델을 몇 가지 정의했어요.
 
-- <mark class="pink">**Constant Bit Rate (CBR):**</mark> bandwidth를 일정 값으로 고정해서 보내게 해 줘요. circuit switching 같은 안정적인 품질이에요. 통신사는 예전에 circuit switching 기반 전화로 돈을 벌었는데, 인터넷은 그런 품질 보장이 안 되니까 "이거 돈 되겠다!" 싶었던 거죠. 그래서 loss도 없고, 순서도 안 바뀌고, 간격도 유지되는 아주 고품질 서비스로 설계했어요.
-- <mark class="pink">**Available Bit Rate (ABR):**</mark> 싸게 쓰려는 사람들을 위한 서비스예요. CBR로 회선을 주고 남은 대역폭을 쓰게 해 주는데, 아무 제약 없이 쓰게 하면 통화도 안 될 품질이 될 테니 최솟값은 보장해 줘요(guaranteed min). loss와 timing은 보장 안 하지만, 인터넷보다는 좋아야 하니까 order는 보장해요.
+- <mark class="pink"><strong>Constant Bit Rate (CBR):</strong></mark> bandwidth를 일정 값으로 고정해서 보내게 해 줘요. circuit switching 같은 안정적인 품질이에요. 통신사는 예전에 circuit switching 기반 전화로 돈을 벌었는데, 인터넷은 그런 품질 보장이 안 되니까 "이거 돈 되겠다!" 싶었던 거죠. 그래서 loss도 없고, 순서도 안 바뀌고, 간격도 유지되는 아주 고품질 서비스로 설계했어요.
+- <mark class="pink"><strong>Available Bit Rate (ABR):</strong></mark> 싸게 쓰려는 사람들을 위한 서비스예요. CBR로 회선을 주고 남은 대역폭을 쓰게 해 주는데, 아무 제약 없이 쓰게 하면 통화도 안 될 품질이 될 테니 최솟값은 보장해 줘요(guaranteed min). loss와 timing은 보장 안 하지만, 인터넷보다는 좋아야 하니까 order는 보장해요.
 
 ATM이 이기진 못했지만, 이런 서비스 모델로 돈을 벌 기회를 만들 수 있고 이런 기술이 필요하다는 느낌은 오실 거예요. 다만 사람들이 거기에 비싼 돈을 내기 싫었을 뿐이죠.
 
@@ -276,7 +276,7 @@ QoS를 보장하던 ATM, IntServ는 사라지고 아무것도 보장 안 하는 
 유튜브를 한국에서 보면 분명 한계가 있어요. 해저 케이블로 태평양을 건너야 하는데, 이건 아주 귀하고 비싼 자원이거든요.<br>
 이걸 푸는 방법이 **서버 replication**이에요.<br>
 <mark class="mint">미국에 있는 동영상을 한국 통신사 서버를 빌려서 복사해 두고, 한국 사용자는 한국 서버에서만 받아 가게 하는 거예요.</mark> 그러면 해저 케이블을 쓰는 횟수가 확 줄어요.<br>
-이런 <mark class="pink">**content distribution network**</mark>(CDN)가 아주 성공적으로 들어오면서 사용자들을 꽤 감당할 수 있게 됐어요.
+이런 <mark class="pink"><strong>content distribution network</strong></mark>(CDN)가 아주 성공적으로 들어오면서 사용자들을 꽤 감당할 수 있게 됐어요.
 
 
 결국 이런 얘기예요. "네트워크에 돈 쓰지 말고 **개발자를 괴롭히자**." ㅎㅎ<br>
@@ -309,11 +309,11 @@ IP가 제공하는 서비스가 뭐냐고 물으면 세 단어로 답하면 돼�
 <mark>IP는 unreliable, connectionless, datagram delivery 서비스예요.</mark><br>
 TCP가 **reliable, connection-oriented, byte stream delivery** 서비스였던 거랑 완전 반대죠!
 
-- <mark class="pink">**Unreliable.**</mark> = best effort
+- <mark class="pink"><strong>Unreliable.</strong></mark> = best effort
   - 각 datagram이 목적지에 도착한다는 **어떤 보장도 하지 않아요.** 그래서 best effort 서비스라고 불러요.<br>
   괜히 트래픽을 막 버리진 않지만, packet의 운명은 책임지지 않는 거예요. 필요한 신뢰성은 **상위 계층**이 챙겨야 해요.
 
-- <mark class="pink">**Connectionless.**</mark> = 라우터가 기억하지 않아요
+- <mark class="pink"><strong>Connectionless.</strong></mark> = 라우터가 기억하지 않아요
   - circuit switching에서는 통신하려면 중간 장치들이 connection setup으로 상태를 유지해서 그쪽으로 갈 수 있게 세팅해야 했어요.<br>
   store-and-forward를 쓰는 IP는 그런 connection 개념 없이 네트워크 계층을 만들었기 때문에 connectionless라고 해요.
 - <mark class="pink">datagram = 각자 독립 처리</mark>
@@ -358,14 +358,14 @@ IPv4에는 payload length 필드가 따로 없어서, payload 길이는  <mark c
 이 줄이 **진짜 중요해요.** IP fragmentation 관련 필드가 여기 다 모여 있어요.<br>
 자세한 계산은 뒤의 Part 3에서 볼 건데, 간단히 말하면 datagram이 라우터를 거쳐 가다가 **잘리는(fragment) 경우**가 있고, 그걸 처리하기 위한 필드들이에요.
 
-<mark class="pink">**Identification (16 bits).**</mark> fragmentation 말고도 따로 언급되는 필드라 이름을 꼭 기억해 두세요.<br>
+<mark class="pink"><strong>Identification (16 bits).</strong></mark> fragmentation 말고도 따로 언급되는 필드라 이름을 꼭 기억해 두세요.<br>
 **송장 번호, 조회 번호**라고 생각하면 돼요. 택배 받을 때 택배 번호로 배송 조회하잖아요? 원래 그런 목적으로 붙은 번호예요.<br>
 원래는 호스트가 datagram을 보낼 때마다 1씩 늘려서 붙였어요.
 
 **Flags (3 bits).** 첫 번째는 reserved, 예약만 해 두고 안 써요. 나머지 두 개만 써요.
 
-- <mark class="pink">**Don't Fragment (DF):**</mark> "쪼개지 마!"라는 표시예요. 배송 중에 쪼개야 하는 상황이 와도 쪼개서 보내지 말고 **차라리 버리라**는 뜻이에요. 실제로 1로 표시하면, 쪼개야 하는 상황에서 버려져요.
-- <mark class="pink">**More Fragments (MF):**</mark> 이 fragment 말고도 **뒤에 fragment가 더 있으니** 잘 처리해 달라고 알려 주는 flag예요.
+- <mark class="pink"><strong>Don't Fragment (DF):</strong></mark> "쪼개지 마!"라는 표시예요. 배송 중에 쪼개야 하는 상황이 와도 쪼개서 보내지 말고 **차라리 버리라**는 뜻이에요. 실제로 1로 표시하면, 쪼개야 하는 상황에서 버려져요.
+- <mark class="pink"><strong>More Fragments (MF):</strong></mark> 이 fragment 말고도 **뒤에 fragment가 더 있으니** 잘 처리해 달라고 알려 주는 flag예요.
   - 1이면 뒤에 조각이 더 있다, 0이면 마지막 조각(또는 안 쪼개진 것)이에요.
 
 **Fragment Offset (13 bits).** 쪼개진 조각이 원래 데이터의 어디에 해당하는지 나타내요. 실제 값은 8로 나눠서 적는데, 자세한 건 Part 3 예시에서 볼게요.
@@ -375,7 +375,7 @@ IPv4에는 payload length 필드가 따로 없어서, payload 길이는  <mark c
 
 ![TTL은 홉마다 1씩 줄고 0이 되면 버려진다](/assets/img/major/computer-network/2026-11-24-컴퓨터-네트워크-internet-protocol/internet-protocol-10.png)
 
-<mark class="pink">**Time-to-Live, TTL (8 bits).**</mark> IP datagram이 **몇 홉까지 살아남을 수 있는지** 적는 필드예요. 라우터를 거쳐서 다른 네트워크로 한 번 넘어가는 걸 홉이라고 했죠?
+<mark class="pink"><strong>Time-to-Live, TTL (8 bits).</strong></mark> IP datagram이 **몇 홉까지 살아남을 수 있는지** 적는 필드예요. 라우터를 거쳐서 다른 네트워크로 한 번 넘어가는 걸 홉이라고 했죠?
 
 예를 들어 TTL을 16으로 세팅해서 보냈다고 해 볼게요.<br>
 첫 번째 라우터가 이 값을 1 줄이고 다음 네트워크로 보내요. 다음 라우터도 1 줄이고 보내요.<br>
@@ -422,7 +422,7 @@ IPv4 주소는 32비트라서 한 줄씩 차지해요.
 
 이 필드가 진짜 쓰이는 순간은 **fragmentation**이에요.<br>
 datagram 하나가 여러 조각으로 쪼개지면, 목적지에서 "이 조각들이 원래 같은 datagram이었다"는 걸 알아야 다시 붙일 수 있잖아요.<br>
-그래서 같은 datagram에서 나온 조각들은 <mark class="pink">**모두 같은 Identification 값**</mark>을 가져요. Flags(MF)와 Fragment Offset이랑 한 세트로 쓰여요.
+그래서 같은 datagram에서 나온 조각들은 <mark class="pink"><strong>모두 같은 Identification 값</strong></mark>을 가져요. Flags(MF)와 Fragment Offset이랑 한 세트로 쓰여요.
 
 >Identification은 **fragmentation과 reassembly 말고 다른 목적으로 쓰면 안 돼요**(RFC 6864, MUST NOT). 송장 번호라고 해서 순서 정렬용으로 쓰는 게 아니에요!
 {:.warn}
@@ -442,7 +442,7 @@ TTL이 홉마다 1씩 줄고 0이 되면 버려진다는 건 2-2에서 봤죠? �
   - 권장값은 RFC 1122 기준 **64**이고, 운영체제에 따라 128이나 255를 쓰기도 해요.
 - datagram을 forwarding하는 **모든 라우터가** 1씩 줄여요. 
 0이 되면 그 라우터가 datagram을 버리고, source에게 <mark class="pink">
-**ICMP**</mark> 메시지(Time Exceeded)를 보내서 "네 packet 수명 
+<strong>ICMP</strong></mark> 메시지(Time Exceeded)를 보내서 "네 packet 수명 
 다 돼서 버렸어"라고 알려 줘요. ICMP는 다다음편에 다룰게요 ㅜㅜ
 - **왜?** 인터넷에서 packet이 **루프를 도는 걸 막기 위해서**예요. 라우팅 설정이 잘못돼서 A → B → C → A로 도는 사이클이 생겨도, TTL만큼만 돌다가 자동으로 사라져요. 일종의 안전장치예요.
 
@@ -458,14 +458,14 @@ IPv6에서는 이름을 아예 Hop Limit로 바뀝니다!
 
 #### ⑤ Protocol과 Header Checksum 
 
- <mark class="pink">**Protocol (8 bits).**</mark> payload에 어떤 종류의 데이터가 들어 있는지 번호로 적어요(UDP는 17, TCP는 6 등).<br>
+ <mark class="pink"><strong>Protocol (8 bits).</strong></mark> payload에 어떤 종류의 데이터가 들어 있는지 번호로 적어요(UDP는 17, TCP는 6 등).<br>
 이 필드 덕분에 IP는 **여러 종류의 프로토콜 데이터를 실어 나를 수 있어요.** 받은 쪽은 이 번호를 보고 위층의 누구에게 넘길지 정하는데, 이게 **demultiplexing**이에요.<br>
 - 6이면 TCP 모듈로
 - 17이면 UDP 모듈로
 
 번호는 외울 필요 없어요. 여기에 TCP, UDP만 오는 게 아니라는 함정은 바로 다음 2-4에서 볼게요.
 
- <mark class="pink">**Header Checksum (16 bits).**</mark> 2-2에서 본 것처럼 **IPv4 헤더에 대해서만** 계산해요. 데이터 부분이 맞는지는 IP가 확인하지 않아요.<br>
+ <mark class="pink"><strong>Header Checksum (16 bits).</strong></mark> 2-2에서 본 것처럼 **IPv4 헤더에 대해서만** 계산해요. 데이터 부분이 맞는지는 IP가 확인하지 않아요.<br>
 하나 더 알아 두면 좋은 게 있어요. TTL이 홉마다 바뀌죠? 헤더 값이 바뀌면 checksum도 달라지니까, <mark class="mint">라우터는 홉마다 TTL을 줄이고 checksum을 다시 계산해서</mark> 내보내요. 받았을 때 checksum이 안 맞으면 그 datagram은 버려요.<br>
 
 #### ⑥ Options 길이는 가변이지만, <span style="color:red">32비트 경계에서 끝나야 한다</span>
@@ -490,7 +490,7 @@ IPv6에서는 이름을 아예 Hop Limit로 바뀝니다!
 
 
 앞의 설명만 들으면 protocol 필드에는 TCP, UDP 같은 **전송 계층** 프로토콜 값만 적힌다고 착각할 수 있어요.<br>
-그런데 여기 올 수 있는 것 중에는 **네트워크 계층**으로 분류되는 것도 있어요. <mark class="mint">뒤에서 배울</mark> <mark class="pink">**ICMP**</mark><mark class="mint">도 IP의 protocol 필드에 올 수 있어요.</mark> 그림처럼 IGMP, OSPF도 마찬가지예요.
+그런데 여기 올 수 있는 것 중에는 **네트워크 계층**으로 분류되는 것도 있어요. <mark class="mint">뒤에서 배울</mark> <mark class="pink"><strong>ICMP</strong></mark><mark class="mint">도 IP의 protocol 필드에 올 수 있어요.</mark> 그림처럼 IGMP, OSPF도 마찬가지예요.
 
 >Protocol 필드에는 ICMP 같은 3계층 프로토콜도 온다
 >{:.tip}
@@ -510,16 +510,16 @@ IPv4가 실제로 전 세계에 deploy된 다음에 만든 기술이라, 앞에�
 그런데 IP에 필드가 많으면 필요에 따라 그걸 일일이 확인해야 하니까 라우터의 계산 비용이 올라가요.<br>
 그래서 IPv6를 만든 사람들은 <mark>필드 수를 엄청 줄였어요.</mark>
 
- <mark class="mint">**Version:**</mark> 첫 4비트는 바꾸면 안 돼요. IPv4와 IPv6가 같은 네트워크에 흐르니까, 이 값이 6인지 보고 IPv6인지 확인해요.
+ <mark class="mint"><strong>Version:</strong></mark> 첫 4비트는 바꾸면 안 돼요. IPv4와 IPv6가 같은 네트워크에 흐르니까, 이 값이 6인지 보고 IPv6인지 확인해요.
 
 **Header Length 제거 → 40바이트 고정.** 원래 Version 뒤에는 IHL이 있었는데, IPv6에는 없어요!<br>
 헤더 길이가 바뀌는 걸 확인해서 메모리 공간을 세팅하는 것 자체가 엄청난 오버헤드라고 봤고, **헤더를 고정값으로** 만들어야 빠르게 처리할 수 있다고 판단해서 없앴대요.
 
- <mark class="mint">**Traffic Class:**</mark> DiffServ와 
+ <mark class="mint"><strong>Traffic Class:</strong></mark> DiffServ와 
  ECN이 IPv6와 비슷한 시기에 만들어져서 이 자리를 추가해 뒀어요. 
 
 
-<mark class="pink">**Flow Label (20 bits).**</mark> identification이랑 비슷한데 다른 개념이에요.<br>
+<mark class="pink"><strong>Flow Label (20 bits).</strong></mark> identification이랑 비슷한데 다른 개념이에요.<br>
 개별 datagram에 송장 번호를 붙이는 건 실제 택배나 우편에서는 중요하지만, IPv4에서는 fragmentation 말고는 전혀 활용 안 했잖아요.<br>
 서비스를 고도화한다고 생각해 보면, 누군가 비디오를 보고 있으면 그 flow를 구분해서 특별 대우를 해 주고 돈을 벌고 싶을 수 있어요.<br>
 개별 송장 번호는 필요 없고, <mark class="mint">"유튜브는 몇 번 flow다"를 구분하는 식별자</mark>를 붙이겠다는 게 flow label이에요.
@@ -527,12 +527,12 @@ IPv4가 실제로 전 세계에 deploy된 다음에 만든 기술이라, 앞에�
 >flow label은 사용법이 표준화가 잘 안 돼 있어서, 일반 인터넷보다는 데이터 센터나 기업 네트워크처럼 서비스를 고도화하고 싶은 회사들이 각자 방법으로 번호를 붙여요. 수업에서는 쓰는 법은 안 다루고, 이런 컨셉으로 서비스를 차등화할 수 있다는 것만 기억하면 돼요.
 {:.note}
 
- <mark class="mint">**Payload Length (16 bits):**</mark> 헤더 길이는 고정이고 payload 길이만 바뀌니까, total length 대신 payload length를 적어요.
+ <mark class="mint"><strong>Payload Length (16 bits):</strong></mark> 헤더 길이는 고정이고 payload 길이만 바뀌니까, total length 대신 payload length를 적어요.
 
- <mark class="mint">**Next Header (← Protocol):**</mark> protocol 필드를 대신하는 이름이에요.<br>
+ <mark class="mint"><strong>Next Header (← Protocol):</strong></mark> protocol 필드를 대신하는 이름이에요.<br>
 앞에서 protocol 필드를 전송 계층 프로토콜을 구분하는 식별자라고 했는데, 실제로는 네트워크 계층에 있는 걸 가리킬 때도 있어서 좀 이상했잖아요. 그래서 그냥 next header라고 부르기로 했대요.
 
- <mark class="pink">**Hop Limit (← TTL):**</mark> Time-to-Live는 datagram이 살아 있는 시간이라는 은유라 재밌긴 한데, 홉 수 제한이라는 뜻을 정확하게 전달하진 못해요. 그래서 hop limit으로 바꿨어요.<br>
+ <mark class="pink"><strong>Hop Limit (← TTL):</strong></mark> Time-to-Live는 datagram이 살아 있는 시간이라는 은유라 재밌긴 한데, 홉 수 제한이라는 뜻을 정확하게 전달하진 못해요. 그래서 hop limit으로 바꿨어요.<br>
 강의자료에 따르면 TTL은 원래 초 단위의 최대 수명이었지만, 라우터는 항상 적어도 1씩 줄여야 했대요.
 
 **128비트 주소.** IPv6 주소 길이는 무려 **128비트**, IPv4의 **4배**예요!<br>
@@ -570,7 +570,7 @@ IPv4 포맷을 보면서 fragmentation이 개념적으로 중요하다고 했죠
 ![작은 MTU 링크를 만나면 라우터가 쪼갠다](/assets/img/major/computer-network/2026-11-24-컴퓨터-네트워크-internet-protocol/internet-protocol-14.png)
 
 인터넷에서 데이터는 호스트와 라우터를 거쳐서 최종 목적지로 가는데, 
-각 네트워크, 각 링크에는 <mark class="pink">**MTU**</mark>가 있어요.<br>
+각 네트워크, 각 링크에는 <mark class="pink"><strong>MTU</strong></mark>가 있어요.<br>
 - MTU : 링크마다 한 번에 실을 수 있는 크기가 달라요 (maximum transmission unit)
 
 그 링크에 한 번에 흘려보낼 수 있는 IP datagram의 크기가 정해져 있다는 뜻이에요.<br>
@@ -585,7 +585,7 @@ IPv4 포맷을 보면서 fragmentation이 개념적으로 중요하다고 했죠
 
 쪼갠다는 건 packet 하나로 여러 개의 packet을 만든다는 뜻이에요.<br>
 그런데 데이터를 보낼 때는 헤더를 붙여야 하니까, **조각마다 헤더를 다 붙여야** IP datagram으로서 네트워크를 흘러갈 수 있어요.<br>
-이걸 라우터가 하는데, 이걸 <mark class="pink">**IP fragmentation**</mark>이라고 해요. datagram 하나가 여러 개의 datagram이 되는 거예요.
+이걸 라우터가 하는데, 이걸 <mark class="pink"><strong>IP fragmentation</strong></mark>이라고 해요. datagram 하나가 여러 개의 datagram이 되는 거예요.
 
 ---
 
@@ -594,7 +594,7 @@ IPv4 포맷을 보면서 fragmentation이 개념적으로 중요하다고 했죠
 합리적으로 생각하면, 어떤 링크에서만 MTU가 작아서 쪼개졌고 그 뒤로는 MTU가 계속 크다면 다음 라우터에서 다시 합치면 되지 않을까 싶잖아요?
 
 하지만 인터넷에서는 **중간 라우터가 합치지 않아요.**<br>
-쪼개진 걸 합치는 작업을 <mark class="pink">**reassembly**</mark>라고 하는데, <mark>reassembly는 destination에서만 해요.</mark>
+쪼개진 걸 합치는 작업을 <mark class="pink"><strong>reassembly</strong></mark>라고 하는데, <mark>reassembly는 destination에서만 해요.</mark>
 
 이유는 세 가지예요.
 1. **조각들이 다른 경로로 갈 수 있어요.** datagram은 각자 독립적으로 처리된다고 했죠. 조각도 독립 datagram이라 서로 다른 라우터로 갈 수 있어요. 그러면 중간에서는 어디서 합칠지 정할 수가 없어요. 결국 다 같이 만나는 곳은 목적지뿐이에요.
@@ -708,8 +708,8 @@ TCP 옵션은 실제 현업에서 쓰여요. window scaling, MSS, timestamp 옵�
 
 둘 다 **Type 1바이트만** 있는 옵션이에요. Length도 Value도 없어요.
 
-- <mark class="pink">**No operation (NOP, Type 1):**</mark> 옵션 **사이**에 넣어서 다음 옵션이 4바이트 경계에서 시작하게 맞춰요. 예를 들어 7바이트 옵션 뒤에 NOP 1바이트를 넣으면 8바이트가 돼서, 다음 옵션이 새 줄 맨 앞에서 시작해요. 여러 개 넣어도 돼요.
-- <mark class="pink">**End of option (EOP, Type 0):**</mark> 옵션 **맨 끝**에 한 번 넣어서 "옵션 여기서 끝"을 표시해요. 남은 칸은 padding이에요. Type이 0이라서 남은 칸을 그냥 0으로 채우면 그게 곧 EOP가 돼요.
+- <mark class="pink"><strong>No operation (NOP, Type 1):</strong></mark> 옵션 **사이**에 넣어서 다음 옵션이 4바이트 경계에서 시작하게 맞춰요. 예를 들어 7바이트 옵션 뒤에 NOP 1바이트를 넣으면 8바이트가 돼서, 다음 옵션이 새 줄 맨 앞에서 시작해요. 여러 개 넣어도 돼요.
+- <mark class="pink"><strong>End of option (EOP, Type 0):</strong></mark> 옵션 **맨 끝**에 한 번 넣어서 "옵션 여기서 끝"을 표시해요. 남은 칸은 padding이에요. Type이 0이라서 남은 칸을 그냥 0으로 채우면 그게 곧 EOP가 돼요.
 
 결국 둘 다 헤더 길이를 **4의 배수**로 맞추려고 있는 거예요. IHL이 4바이트 단위니까요.
 
@@ -737,7 +737,7 @@ datagram을 보내는 쪽이 "이러이러한 라우터를 거쳐 갔으면 좋�
 - 최소 지연이나 최대 throughput처럼 원하는 성격의 경로를 고를 수 있어요.
 - 보내는 쪽 목적에 더 안전하거나 믿을 만한 경로를 고를 수 있어요.
 
-<mark class="pink">**Strict source route**</mark>(Type 137)는 정한 라우터들을 안 거치면 보내는 걸 포기하라는 뜻이에요. 목록의 라우터는 **전부** 거쳐야 하고, 목록에 **없는** 라우터는 방문하면 안 돼요. 이 라우터를 안 거쳤다면 이상한 행동이라는 걸 알 수 있으니까 보안 쪽으로 쓸 수 있어요.
+<mark class="pink"><strong>Strict source route</strong></mark>(Type 137)는 정한 라우터들을 안 거치면 보내는 걸 포기하라는 뜻이에요. 목록의 라우터는 **전부** 거쳐야 하고, 목록에 **없는** 라우터는 방문하면 안 돼요. 이 라우터를 안 거쳤다면 이상한 행동이라는 걸 알 수 있으니까 보안 쪽으로 쓸 수 있어요.
 
 동작이 재밌어요. 라우터는 홉마다 **destination 주소 칸을 목록의 다음 주소로 바꿔 끼워요.**<br>
 그래서 이 옵션을 쓰면 destination 주소가 처음부터 끝까지 그대로 있지 않고, 다음에 거칠 라우터 주소로 계속 바뀌어요. 마지막 홉에서야 진짜 목적지 주소가 들어가요.<br>
@@ -745,7 +745,7 @@ Copy 비트는 1이에요. 조각들도 각자 같은 경로를 따라가야 하
 
 #### ④ Loose source route
 
-<mark class="pink">**Loose source route**</mark>(Type 131)는 목록에 있는 라우터는 **꼭** 거치되, 그 사이에 다른 라우터도 거쳐도 돼요.<br>
+<mark class="pink"><strong>Loose source route</strong></mark>(Type 131)는 목록에 있는 라우터는 **꼭** 거치되, 그 사이에 다른 라우터도 거쳐도 돼요.<br>
 strict가 "이 길로만 가"라면, loose는 "이 경유지들은 꼭 들러"예요.
 
 다만 source route는 보내는 쪽이 경로를 마음대로 정할 수 있어서, 방화벽을 우회하거나 출발지를 속이는 공격에 쓰이기 좋았어요. 그래서 방화벽들이 가장 먼저 막는 옵션이 됐어요.
@@ -787,7 +787,7 @@ flag 값에 따라 적는 방식이 달라요.
 
 IPv4 주소는 헤더에 적을 수 있는 **32비트 non-negative integer**예요.<br>
 사람이 비트로 외우기는 너무 힘드니까 **8비트씩 끊어서 점을 찍고 십진수로** 바꿔 써요.<br>
-점을 찍은 네 개의 수라서 dotted-quad라고도 하지만, 더 많이 쓰는 말은 <mark class="pink">**dotted-decimal notation**</mark>이에요. 컴퓨터 분야에서 이 말을 들으면 바로 IP 주소를 떠올려야 해요!
+점을 찍은 네 개의 수라서 dotted-quad라고도 하지만, 더 많이 쓰는 말은 <mark class="pink"><strong>dotted-decimal notation</strong></mark>이에요. 컴퓨터 분야에서 이 말을 들으면 바로 IP 주소를 떠올려야 해요!
 
 각 칸은 8비트니까 **0~255** 사이 값이에요. 256.으로 시작하는 IP 주소는 있을 수가 없어요. 입력한 주소가 진짜 IP 주소인지 이 범위로 확인할 수 있어요.<br>
 
@@ -815,8 +815,8 @@ IPv4와 다른 표기라는 걸 알려 주려고 **block**이라는 단위로 �
 
 주소 쓸 때마다 이걸 다 쓰느라 1분씩 버리면 끔찍하니까, 줄여 쓰는 규칙이 있어요.
 
-- <mark class="pink">**규칙 1. leading zero 생략:**</mark> 각 block의 맨 앞 0은 안 써도 틀린 게 아니에요. 0058은 58로, 0800은 800으로 쓸 수 있어요. → 5f05:2000:80ad:5800:58:800:2023:1d71
-- <mark class="pink">**규칙 2. 0인 block은 ::로 생략:**</mark> 0으로 된 block 7개 뒤에 1이 있으면 **::1**로 줄여요. 2001:0db8:0:0:0:0:0:2처럼 앞에 block 2개, 가운데 0 block 5개, 마지막에 2가 있으면 **2001:db8::2**로 써요.
+- <mark class="pink"><strong>규칙 1. leading zero 생략:</strong></mark> 각 block의 맨 앞 0은 안 써도 틀린 게 아니에요. 0058은 58로, 0800은 800으로 쓸 수 있어요. → 5f05:2000:80ad:5800:58:800:2023:1d71
+- <mark class="pink"><strong>규칙 2. 0인 block은 ::로 생략:</strong></mark> 0으로 된 block 7개 뒤에 1이 있으면 **::1**로 줄여요. 2001:0db8:0:0:0:0:0:2처럼 앞에 block 2개, 가운데 0 block 5개, 마지막에 2가 있으면 **2001:db8::2**로 써요.
 
 >**::는 주소 하나에 한 번만!**
 > <br>데이터 block, 0 block들, 데이터 block, 또 0 block들이 섞여 있다고 해 볼게요. 한쪽은 0 block이 2개, 다른 쪽은 3개인데 양쪽을 다 ::로 줄이면, 어느 쪽이 2개를 줄인 건지 알 수가 없어요. 
@@ -843,7 +843,7 @@ dotted decimal은 colon으로 IP 주소와 포트 번호를 구분할 수 있지
 >32비트 주소 = 네트워크 번호 + 호스트 번호이고, 기관은 네트워크 번호를 받아서 호스트 번호를 직접 나눠 줘요. 클래스는 그 둘의 경계선 위치를 정하는 규칙이에요.
 > <br>택배 기사님은 일단 101동만 보고 찾아가고, 몇 호인지는 그 동에 도착해서 찾잖아요. 인터넷 라우터도 똑같아요.
 
-제일 처음 쓰인 방식이 <mark class="pink">**classful addressing**</mark>이에요. 32비트 주소를 **5개의 클래스**로 나눠서 나눠 줘요.
+제일 처음 쓰인 방식이 <mark class="pink"><strong>classful addressing</strong></mark>이에요. 32비트 주소를 **5개의 클래스**로 나눠서 나눠 줘요.
 
 ![Classful addressing](/assets/img/major/computer-network/2026-11-24-컴퓨터-네트워크-internet-protocol/internet-protocol-20.png)
 
@@ -860,7 +860,7 @@ big-endian 순서로 앞에서부터 적었을 때, <mark class="mint">첫 번�
 #### ② netid와 hostid
 
 클래스가 중요한 이유는, classful addressing에서 주소를 나눠 줄 때 <mark class="mint">네트워크가 쓰는 부분과 호스트가 쓰는 부분의 경계</mark>를 클래스로 정하기 때문이에요.<br>
-앞부분이 <mark class="pink">**network ID**</mark>(netid), 뒷부분이 <mark class="pink">**host ID**</mark>(hostid)예요.
+앞부분이 <mark class="pink"><strong>network ID</strong></mark>(netid), 뒷부분이 <mark class="pink"><strong>host ID</strong></mark>(hostid)예요.
 
 인하대학교가 네트워크를 하나만 만든다고 생각해 볼게요.<br>
 같은 기술을 쓰고 특정 관리자가 관리하는 네트워크가 인터넷에 하나 있다면, 다른 기업이나 학교랑 구분할 **네트워크 식별자**가 필요하겠죠?<br>
@@ -898,7 +898,7 @@ classful addressing을 쓰는 인터넷에서 라우터는 주소의 **네트워
 그래서 routing process는 destination 주소에서 **네트워크 주소 부분을 뽑아내는** 알고리즘이 돼요.<br>
 forwarding table 엔트리에는 네트워크 주소와, 그 주소일 때 packet을 보낼 포트(인터페이스) 번호가 적혀요.
 
-이걸 빠르게 하려고 복잡하게 프로그래밍하지 않고 <mark class="pink">**network mask**</mark>를 써요.
+이걸 빠르게 하려고 복잡하게 프로그래밍하지 않고 <mark class="pink"><strong>network mask</strong></mark>를 써요.
 
 1. destination 주소의 첫 비트가 1이에요 → 클래스 A는 아니에요.
 2. 두 번째 비트가 0이에요 → **클래스 B**예요.
@@ -939,7 +939,7 @@ nslookup으로 inha.ac.kr의 IP 주소를 조회해 보면 **165.246**으로 시
 
 ![Subnetting](/assets/img/major/computer-network/2026-11-24-컴퓨터-네트워크-internet-protocol/internet-protocol-23.png)
 
-classful addressing에서 끝나지 않고 다음 단계가 있어요. <mark class="pink">**subnet addressing**</mark>, 줄여서 **subnetting**이에요(RFC 950).<br>
+classful addressing에서 끝나지 않고 다음 단계가 있어요. <mark class="pink"><strong>subnet addressing</strong></mark>, 줄여서 **subnetting**이에요(RFC 950).<br>
 네트워크를 직접 설정해 본 적이 있다면 subnet mask를 넣어 본 적이 있을 텐데, 그거랑 연결해서 생각하면 이해가 쉬워요.
 
 클래스 B 주소를 가진 인하대학교를 생각해 볼게요.<br>
@@ -960,7 +960,7 @@ subnet addressing은 **그 기관의 라우터만 조금 고쳐서** 동작하�
 
 subnet mask를 지원하는 라우터에는 네트워크를 설정할 때마다 <mark>반드시 subnet mask를 적어 줘야 해요.</mark><br>
 classful addressing에서는 network mask를 설정할 필요가 없었어요. 주소를 보면 클래스를 알고, 클래스를 알면 mask를 바로 알았으니까요.<br>
-하지만 <mark class="pink">**subnet mask**</mark>는 몇 비트를 subnet에 쓸지 알려 줘야 하니까 꼭 적어야 해요.
+하지만 <mark class="pink"><strong>subnet mask</strong></mark>는 몇 비트를 subnet에 쓸지 알려 줘야 하니까 꼭 적어야 해요.
 
 적는 방법은 network mask랑 비슷해요.<br>
 클래스 B 주소에서 아랫부분 중 **7비트를 subnet ID**로 쓰고 싶다면, 상위 23비트(16 + 7)를 1, 나머지를 0으로 채운 값을 써요.<br>
