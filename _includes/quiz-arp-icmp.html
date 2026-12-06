@@ -1,0 +1,90 @@
+{% raw %}
+<div class="cwq" id="cwq-arpicmp">
+<style>
+.cwq{margin:1.5em 0;font-family:var(--body,var(--sans));color:var(--text)}
+.cwq .cwq-cond{background:var(--panel);border-left:3px solid var(--red);padding:12px 16px;font-size:14px;line-height:1.8;margin:0 0 1.2em}
+.cwq .cwq-card{border:1px solid rgba(202,30,8,.35);background:#fffdf5;padding:16px 18px;margin:0 0 14px}
+.cwq .cwq-q{font-size:15px;font-weight:700;margin:0 0 10px;line-height:1.6}
+.cwq .cwq-op{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;font-size:14px;line-height:1.5;border:1px solid rgba(142,22,6,.22);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.cwq .cwq-op:hover{border-color:rgba(202,30,8,.55)}
+.cwq .cwq-op.sel{border:1.5px solid var(--red);background:rgba(202,30,8,.06)}
+.cwq .cwq-op.ok{border:1.5px solid #2e7d4f;background:#e6f4ea}
+.cwq .cwq-op.no{border:1.5px solid #ca1e08;background:#fbe3df}
+.cwq .cwq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cwq .cwq-grid .cwq-op{padding:6px}
+.cwq .cwq-grid svg{display:block;width:100%;height:auto}
+.cwq .cwq-chk{margin-top:4px;padding:7px 18px;font-size:14px;background:var(--red);color:var(--bg);border:0;cursor:pointer}
+.cwq .cwq-chk:disabled{opacity:.4;cursor:default}
+.cwq .cwq-err{font-size:13px;color:#ca1e08;margin:6px 0 0;min-height:0}
+.cwq .cwq-fb{font-size:14px;line-height:1.7;margin:8px 0 0}
+.cwq .cwq-score{font-size:15px;font-weight:700;color:var(--ink);margin:4px 0 0}
+@media (max-width:600px){.cwq .cwq-grid{grid-template-columns:1fr}}
+</style>
+<div class="cwq-cond">
+상황: A(111.111.111.111) ── R(111.111.111.110 | 222.222.222.220) ── B(222.222.222.222)<br>
+A가 B에게 IP datagram을 보내요. A의 ARP cache는 비어 있어요.
+</div>
+<div class="cwq-list"></div>
+<div class="cwq-score"></div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('cwq-arpicmp');
+var G={
+A:[[0,1],[1,2],[2,4],[3,8],[4,9],[5,10],[6,11],[7,12],[7,1],[8,2],[9,4],[10,6],[11,7],[12,8],[12,4],[13,5],[14,6],[15,7]],
+B:[[0,1],[1,2],[2,4],[3,8],[4,9],[5,10],[6,11],[7,12],[7,1],[8,2],[9,4],[10,8],[11,9],[12,10],[12,5],[13,6],[14,7],[15,8]],
+C:[[0,1],[1,2],[2,4],[3,8],[4,9],[5,10],[6,11],[7,12],[7,1],[8,2],[9,4],[10,6],[11,7],[12,8],[12,1],[13,2],[14,4],[15,5]],
+D:[[0,1],[1,2],[2,4],[3,8],[4,9],[5,10],[6,11],[7,12],[7,6],[8,7],[9,8],[9,4],[10,5],[11,6],[12,7],[13,8],[14,9],[15,10]]};
+function svg(p){
+var W=300,H=150,l=24,b=18,t=8,r=8;
+function X(v){return l+v/15*(W-l-r)}
+function Y(v){return H-b-v/13*(H-b-t)}
+var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="cwnd 그래프">';
+s+='<line x1="'+l+'" y1="'+(H-b)+'" x2="'+(W-r)+'" y2="'+(H-b)+'" stroke="#999"/>';
+s+='<line x1="'+l+'" y1="'+t+'" x2="'+l+'" y2="'+(H-b)+'" stroke="#999"/>';
+s+='<line x1="'+l+'" y1="'+Y(8)+'" x2="'+(W-r)+'" y2="'+Y(8)+'" stroke="#ca1e08" stroke-dasharray="4 3" stroke-width="1"/>';
+[0,4,8,12].forEach(function(v){s+='<text x="'+(l-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" fill="#666" font-size="11">'+v+'</text>'});
+[0,5,10,15].forEach(function(v){s+='<text x="'+X(v)+'" y="'+(H-3)+'" text-anchor="middle" fill="#666" font-size="11">'+v+'</text>'});
+s+='<polyline fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" points="'+p.map(function(q){return X(q[0])+','+Y(q[1])}).join(' ')+'"/>';
+p.forEach(function(q){s+='<circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="2.5" fill="#111"/>'});
+return s+'</svg>';
+}
+var Q=[
+{q:'1. A가 맨 처음 보내는 ARP request에서 target IP 주소는?',o:['222.222.222.222 (B)','111.111.111.110 (R)','255.255.255.255','111.111.111.111 (A 자신)'],a:1,e:'B는 다른 subnet에 있어서 A는 frame을 R에게 넘겨야 해요. 그래서 A가 MAC을 물어보는 대상은 first-hop router R(111.111.111.110)이에요. B의 MAC은 몰라도 돼요.'},
+{q:'2. ARP request와 reply는 각각 어떻게 전송될까?',o:['request: multicast, reply: unicast','request: broadcast, reply: broadcast','request: broadcast, reply: unicast','request: unicast, reply: broadcast'],a:2,e:'request는 누가 주인인지 모르니까 dst MAC FF:FF:FF:FF:FF:FF로 broadcast하고, reply는 물어본 사람에게만 unicast로 돌려줘요. 교재의 multicast는 오류예요.'},
+{q:'3. R이 B에게 넘겨주는 frame(R → B 구간)의 주소는?',o:['IP src A, IP dst B / MAC src R, MAC dst B','IP src R, IP dst B / MAC src R, MAC dst B','IP src A, IP dst B / MAC src A, MAC dst B','IP src R, IP dst B / MAC src A, MAC dst R'],a:0,e:'IP 주소는 끝까지 A → B 그대로예요. MAC 주소만 홉마다 바뀌어서, R → B 구간에서는 R의 MAC이 source, B의 MAC이 destination이에요.'},
+{q:'4. 컴퓨터를 켜자마자 "arp who-has 10.0.0.56 tell 10.0.0.56"을 보냈는데 reply가 왔다면?',o:['10.0.0.56의 MAC 주소를 새로 알게 됐다','같은 네트워크에서 누가 이미 10.0.0.56을 쓰고 있다 (IP 충돌)','공유기가 proxy ARP를 하고 있다','ARP cache가 20분 지나서 만료됐다'],a:1,e:'gratuitous ARP는 내 주소를 내가 물어보는 거예요. 원래는 답이 없어야 정상이고, 답이 왔다는 건 그 주소를 쓰는 다른 컴퓨터가 있다는 뜻이에요.'},
+{q:'5. 라우터의 routing table에 목적지 네트워크가 없고 default route도 없다. 송신자가 받는 ICMP는?',o:['type 3, code 1 (host unreachable)','type 3, code 0 (network unreachable)','type 3, code 3 (port unreachable)','type 11, code 0 (time exceeded)'],a:1,e:'목적지 네트워크로 가는 길 자체가 없으니 network unreachable(code 0)이에요. host unreachable은 네트워크까지는 왔는데 호스트에 못 닿았을 때예요.'},
+{q:'6. 1500바이트 datagram이 MTU 576 링크를 지나야 하는데 DF 비트가 1이다. 라우터는?',o:['알아서 쪼개서 보낸다','버리고 type 3, code 4 (fragmentation needed, DF set)를 보낸다','버리고 type 11, code 1을 보낸다','그대로 보내고 목적지가 쪼갠다'],a:1,e:'쪼개야 하는데 DF가 1이라 쪼갤 수 없어요. 그래서 버리고 ICMP destination unreachable의 code 4로 송신자에게 알려 줘요.'},
+{q:'7. ICMP error 메시지에 담기는 원래 datagram의 정보는?',o:['원래 datagram 전체','원래 IP 헤더만','원래 IP 헤더 + payload 앞 8바이트','payload 앞 8바이트만'],a:2,e:'통째로 넣기는 힘들어서 IP 헤더와 payload 앞 8바이트만 붙여요. 8바이트면 TCP·UDP의 포트 번호까지 들어가요.'},
+{q:'8. traceroute(Linux)는 목적지에 도착한 걸 어떻게 알까?',o:['목적지가 time exceeded(11, 0)를 보낸다','목적지가 echo reply(0, 0)를 보낸다','목적지가 port unreachable(3, 3)을 보낸다','TTL이 30이 되면 무조건 멈춘다'],a:2,e:'UDP segment가 목적지에 도착하면, 그 포트에 아무것도 없으니 port unreachable(type 3, code 3)이 와요. 그걸 받으면 멈춰요. (Windows tracert는 ICMP echo를 써서 echo reply를 받고 멈춰요)'}
+];
+var list=root.querySelector('.cwq-list'),score=root.querySelector('.cwq-score'),done={};
+Q.forEach(function(it,i){
+var c=document.createElement('div');c.className='cwq-card';
+var h='<p class="cwq-q">'+it.q+'</p><div class="'+(it.g?'cwq-grid':'')+'">';
+it.o.forEach(function(o,j){
+h+=it.g?'<button type="button" class="cwq-op" data-j="'+j+'"><span style="font-size:13px;color:#666">'+o[0]+'</span>'+svg(o[1])+'</button>'
+:'<button type="button" class="cwq-op" data-j="'+j+'">'+o+'</button>';
+});
+h+='</div><button type="button" class="cwq-chk">확인</button><p class="cwq-err"></p><p class="cwq-fb"></p>';
+c.innerHTML=h;list.appendChild(c);
+var sel=null,ops=c.querySelectorAll('.cwq-op'),err=c.querySelector('.cwq-err'),fb=c.querySelector('.cwq-fb'),chk=c.querySelector('.cwq-chk');
+Array.prototype.forEach.call(ops,function(b){b.onclick=function(){
+if(done[i]!==undefined)return;
+Array.prototype.forEach.call(ops,function(x){x.classList.remove('sel')});
+b.classList.add('sel');sel=+b.getAttribute('data-j');err.textContent='';
+}});
+chk.onclick=function(){
+if(done[i]!==undefined)return;
+if(sel===null){err.textContent='보기를 먼저 골라 주세요';return}
+done[i]=(sel===it.a);chk.disabled=true;
+Array.prototype.forEach.call(ops,function(x,j){x.classList.remove('sel');if(j===it.a)x.classList.add('ok');else if(j===sel)x.classList.add('no')});
+fb.innerHTML='<strong style="color:'+(done[i]?'#2e7d4f':'#ca1e08')+'">'+(done[i]?'정답!':'아쉬워요')+'</strong> · '+it.e;
+var n=Object.keys(done).length,s=0;for(var k in done){if(done[k])s++}
+score.textContent=n+'/'+Q.length+'문제 풂 · '+s+'개 정답';
+};
+});
+})();
+</script>
+{% endraw %}
