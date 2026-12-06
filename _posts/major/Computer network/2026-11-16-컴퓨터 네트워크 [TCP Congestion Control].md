@@ -192,7 +192,7 @@ A의 λ'in을 엄청 올리면 위쪽 큐에 도착하는 D의 패킷은 전부 
 모두가 서로의 두 번째 홉을 눌러 버리는 구조라서, 결국 4개 호스트 전부 두 번째 라우터에서 throughput이 0에 가까워지고 실제 출력 throughput도 0에 가까워져요.<br>
 그래프로 보면 처음엔 조금씩 올라가다가, 어느 순간 꺾이고, R/2쯤에서는 오히려 바닥을 쳐요. 약간 OS에서 무한 대기 느낌?
 
- <mark class="mint">이렇게 혼잡 때문에 성능이 조금 떨어지는 정도가 아니라 서로 데이터를 못 보내는 상황을</mark>  <mark class="pink">**congestion collapse**</mark>라고 해요.<br>
+ <mark class="mint">이렇게 혼잡 때문에 성능이 조금 떨어지는 정도가 아니라 서로 데이터를 못 보내는 상황을</mark>  <mark class="pink"><strong>congestion collapse</strong></mark>라고 해요.<br>
 혼잡으로 멸망했다는, 아주 극단적인 표현이져.
 
 - 시나리오 2와 다른점 :
@@ -544,7 +544,7 @@ y = x는 두 연결의 레이트가 같다는 뜻이니까, 둘이 bottleneck li
 
 ![UDP와 parallel TCP connections](/assets/img/major/computer-network/2026-11-16-컴퓨터-네트워크-tcp-congestion-control/tcp-congestion-control-16.png)
 
- <mark class="mint">**Fairness and UDP(규칙을 아예 안따르는 경우).**</mark><br>
+ <mark class="mint"><strong>Fairness and UDP(규칙을 아예 안따르는 경우).</strong></mark><br>
 - TCP는 loss가 나면 자기 속도를 절반이나 1로 줄여요. 네트워크를 위해 양보하는 거예요. 
 - UDP에는 혼잡 제어가 없어요. 혼잡이 생겨도 정해 둔 속도로 계속 보내요. 
 - 그래서 같은 병목을 TCP와 UDP가 같이 쓰면 이렇게 돼요. 
@@ -554,8 +554,8 @@ y = x는 두 연결의 레이트가 같다는 뜻이니까, 둘이 bottleneck li
 - 그런데 이걸 막을 "Internet police" 는 없어요. 혼잡 제어는 법이 아니라 각자 지키는 약속이라서, 앱 개발자가 안 지켜도 강제할 방법이 없어요.
   
 
- <mark class="mint">**Fairness, parallel TCP connections.(규칙은 지키는데
- 머릿수로 이기는 경우)**</mark><br>
+ <mark class="mint"><strong>Fairness, parallel TCP connections.(규칙은 지키는데
+ 머릿수로 이기는 경우)</strong></mark><br>
   앞의 분석은 TCP 연결 하나랑 하나가 경쟁할 때 똑같이 나눈다는 거였어요.<br>
   근데 테라바이트급 파일을 10개로 쪼개서 TCP 연결 10개로 받는 사람이랑,
  같은 파일을 연결 하나로 받는 사람이 있으면 어떻게 될까요?<br> 당욘히
@@ -570,7 +570,7 @@ y = x는 두 연결의 레이트가 같다는 뜻이니까, 둘이 bottleneck li
 >- 그래서 연결 단위 공평성만으로 충분한지, 사용자 단위 공평성이 필요한 건 아닌지가 문제가 돼요.
 {:.note}
 
-그래서 <mark class="pink"> **연결 단위의 fairness만으로 충분한가?**</mark> 하는 이슈가 생겨요.<br>
+그래서 <mark class="pink"> <strong>연결 단위의 fairness만으로 충분한가?</strong></mark> 하는 이슈가 생겨요.<br>
 서비스를 받는 입장에서는 사용자 단위로 fairness를 따져야 할 수도 있잖아요.
 
 >즉, TCP 혼잡 제어는 모두가 약속을 지킨다는 전제 위에서만 공평해요. UDP처럼 약속을 안 지키거나, parallel TCP처럼 약속의 빈틈을 이용하면 공평성이 깨져요. 
@@ -588,15 +588,15 @@ y = x는 두 연결의 레이트가 같다는 뜻이니까, 둘이 bottleneck li
 개념을 잘 알아봅시다!<br>
 TCP에는 타이머가 여러 개 있는데, <mark>이 4개가 있다는 건 꼭 기억하기!</mark> 
 
-- <mark class="pink">**Retransmission timer:**</mark> 에러 제어에서 이미 배운 재전송 타이머예요.
-- <mark class="pink">**TIME-WAIT timer (2MSL timer):**</mark>
+- <mark class="pink"><strong>Retransmission timer:</strong></mark> 에러 제어에서 이미 배운 재전송 타이머예요.
+- <mark class="pink"><strong>TIME-WAIT timer (2MSL timer):</strong></mark>
   - 한쪽이 먼저 연결을 끊고(active close) 곧이어 상대의 FIN이 도착하면, ACK를 보내고 TIME_WAIT 상태로 바꾼 뒤 2 × MSL(Maximum Segment Lifetime, 세그먼트 최대 수명) 타이머를 걸어요. 
   - 그래야 마지막 ACK가 손실됐을 때 다시 보낼 수 있어요. ACK가 손실되면 상대는 타임아웃이 나서 마지막 FIN을 재전송하거든요.
-- <mark class="pink">**Keepalive timer:**</mark> 
+- <mark class="pink"><strong>Keepalive timer:</strong></mark> 
   - 죽은 연결을 찾아내기 위한 타이머예요. 오래 놀고 있는 연결도 시스템 자원을 잡아먹거든요!
   - 서버가 클라이언트로부터 2시간 동안 아무 세그먼트도 못 받으면 probe 세그먼트를 보내요. 
   - probe를 10번(각각 75초 간격) 보내도 응답이 없으면 연결을 끊어요.
-- <mark class="pink">**Persistence timer:**</mark> flow control 때문에 생길 수 있는 **deadlock**(교착 상태)을 푸는 타이머예요. 아래에서 조금 더 볼게요.
+- <mark class="pink"><strong>Persistence timer:</strong></mark> flow control 때문에 생길 수 있는 **deadlock**(교착 상태)을 푸는 타이머예요. 아래에서 조금 더 볼게요.
 
 ### 3-2. Persistence timer와 deadlock
 
@@ -645,7 +645,7 @@ TCP는 40년 넘게 쓰이면서 여러 문제점이 알려졌고, 네트워크 
 
 ![전송 계층의 진화와 QUIC](/assets/img/major/computer-network/2026-11-16-컴퓨터-네트워크-tcp-congestion-control/tcp-congestion-control-22.png)
 
- <mark class="pink">**QUIC**(Quick UDP Internet Connections)</mark>은 구글이 만든 프로토콜이에요.<br>
+ <mark class="pink"><strong>QUIC</strong>(Quick UDP Internet Connections)</mark>은 구글이 만든 프로토콜이에요.<br>
 구글은 Chrome 브라우저를 쓰면서 기존 인터넷이 너무 느리다고 보고, 데이터를 더 빠르
  게 줄 수 있는 전송 계층을 만들기로 했어요.<br>
 TCP의 개선점들을 분석해서 넣으면 더 빠르면서 안전한 전송 계층이 된다고 보고 만든 게 QUIC이에요.<br>
