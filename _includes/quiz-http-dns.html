@@ -1,0 +1,68 @@
+{% raw %}
+<div class="cwq" id="cwq-httpdns">
+<style>
+.cwq{margin:1.5em 0;font-family:var(--body,var(--sans));color:var(--text)}
+.cwq .cwq-cond{background:var(--panel);border-left:3px solid var(--red);padding:12px 16px;font-size:14px;line-height:1.8;margin:0 0 1.2em}
+.cwq .cwq-card{border:1px solid rgba(202,30,8,.35);background:#fffdf5;padding:16px 18px;margin:0 0 14px}
+.cwq .cwq-q{font-size:15px;font-weight:700;margin:0 0 10px;line-height:1.6}
+.cwq .cwq-op{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;font-size:14px;line-height:1.5;border:1px solid rgba(142,22,6,.22);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.cwq .cwq-op:hover{border-color:rgba(202,30,8,.55)}
+.cwq .cwq-op.sel{border:1.5px solid var(--red);background:rgba(202,30,8,.06)}
+.cwq .cwq-op.ok{border:1.5px solid #2e7d4f;background:#e6f4ea}
+.cwq .cwq-op.no{border:1.5px solid #ca1e08;background:#fbe3df}
+.cwq .cwq-chk{margin-top:4px;padding:7px 18px;font-size:14px;background:var(--red);color:var(--bg);border:0;cursor:pointer}
+.cwq .cwq-chk:disabled{opacity:.4;cursor:default}
+.cwq .cwq-err{font-size:13px;color:#ca1e08;margin:6px 0 0;min-height:0}
+.cwq .cwq-fb{font-size:14px;line-height:1.7;margin:8px 0 0}
+.cwq .cwq-score{font-size:15px;font-weight:700;color:var(--ink);margin:4px 0 0}
+</style>
+<div class="cwq-cond">
+HTTP 7문제 + DNS 5문제예요.<br>
+계산 문제는 RTT = 10 ms로 두고, 연결을 닫는 시간은 빼고 생각해요.
+</div>
+<div class="cwq-list"></div>
+<div class="cwq-score"></div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('cwq-httpdns');
+var Q=[
+{q:'1. 최신 버전인 HTTP/3는 전송 계층에서 무엇을 쓸까?',o:['TCP','TCP 위의 TLS만','UDP 위의 QUIC','IP를 바로 쓴다'],a:2,e:'HTTP/1.1과 HTTP/2는 TCP를 쓰고, HTTP/3는 TCP 대신 QUIC을 써요. QUIC은 UDP 위에서 돌아가요.'},
+{q:'2. Non-persistent HTTP로 파일 하나를 받는다. 파일 전송 시간(L/R)이 5 ms라면 응답 시간은?',o:['15 ms','20 ms','25 ms','30 ms'],a:2,e:'응답 시간 = 2 RTT + file transmission time = 20 + 5 = 25 ms예요. 연결 맺기에 RTT 하나, 요청하고 첫 바이트 받기에 RTT 하나예요.'},
+{q:'3. HTML 1개가 이미지 2개를 참조한다. 파일 전송 시간은 무시할 때, persistent HTTP with pipelining은 몇 RTT 걸릴까?',o:['6 RTT','4 RTT','3 RTT','2 RTT'],a:2,e:'연결 1 RTT + HTML 1 RTT + 이미지 두 개를 연달아 요청해서 1 RTT = 3 RTT예요. pipelining이 없으면 4 RTT, non-persistent로 하나씩 받으면 6 RTT예요.'},
+{q:'4. request line에는 path만 적는데도 Host 헤더를 보내는 이유는?',o:['TCP 연결을 맺으려고','서버 한 대에서 여러 사이트를 운영할 때 어느 사이트인지 알려 주려고 (virtual host)','쿠키를 만들려고','DNS 조회를 서버가 대신 해 주려고'],a:1,e:'TCP 연결은 IP 주소로 맺으니까, 같은 서버에 사이트가 여러 개면 서버는 Host 헤더를 보고 어느 사이트인지 골라요. 이게 virtual host예요.'},
+{q:'5. 요청한 문서가 그 서버에 없을 때 오는 status code는?',o:['200 OK','301 Moved Permanently','400 Bad Request','404 Not Found'],a:3,e:'404 Not Found예요. 시험에는 200 OK와 404 Not Found 두 개만 기억하면 돼요.'},
+{q:'6. 광고 회사(AdX)가 "이 사람이 NYT 스포츠 면에서 왔다"는 걸 알 수 있는 건 어떤 헤더 덕분일까?',o:['Host','User-Agent','Referer','Set-cookie'],a:2,e:'브라우저는 광고 같은 참조된 object를 받으러 갈 때 Referer 헤더에 어느 페이지에서 왔는지 적어요. 여기에 third-party cookie(7493)까지 같이 가서 추적이 돼요.'},
+{q:'7. HTTP/1.1에서 하나의 TCP 연결로 받는데, 앞의 큰 object 때문에 뒤의 작은 object들이 기다리는 현상은?',o:['congestion collapse','head-of-line (HOL) blocking','deadlock','virtual hosting'],a:1,e:'TCP는 byte stream을 순서대로 넘겨 주니까 앞이 막히면 뒤도 다 기다려요. 이게 HOL blocking이고, persistent HTTP의 약점이에요.'},
+{q:'8. DNS는 보통 어떤 전송 계층 프로토콜로 보낼까?',o:['TCP','UDP','QUIC','ICMP'],a:1,e:'DNS는 보통 UDP로 보내요. "DNS의 전송 계층 프로토콜은?" 하면 UDP!'},
+{q:'9. www.google.com의 TLD는?',o:['www','google','google.com','.com'],a:3,e:'맨 뒤에 있는, 범위가 제일 넓은 도메인이 TLD예요. 그래서 .com이에요. google은 second-level domain이에요.'},
+{q:'10. local DNS server가 root DNS server에 gaia.cs.umass.edu를 물었다. root가 보통 돌려주는 답은?',o:['gaia.cs.umass.edu의 IP 주소','.edu TLD 서버에 물어보라는 답','umass.edu 서버의 IP 주소','"모른다"는 답만 하고 끝'],a:1,e:'root는 모든 주소를 기억하지 않아요. 대신 ".edu는 TLD 서버에 물어봐"라고 다음 서버를 알려 줘요. 이렇게 다음 서버만 알려 주는 방식이 iterated query예요.'},
+{q:'11. type = A인 resource record에서 name과 value는?',o:['name: 도메인, value: name server의 hostname','name: hostname, value: IP 주소','name: 별명, value: 진짜 이름','name: 도메인, value: 메일 서버 이름'],a:1,e:'A record는 hostname → IP 주소예요. 예: (dns1.networkutopia.com, 212.212.212.1, A)'},
+{q:'12. type = NS인 resource record의 value에는 보통 무엇을 적을까?',o:['그 도메인의 IP 주소','그 도메인을 책임지는 authoritative name server의 hostname','캐시에 둘 시간(TTL)','root 서버 주소'],a:1,e:'NS record는 도메인 → 그 도메인을 책임지는 name server예요. IP 주소가 아니라 보통 hostname을 적어요. 예: (networkutopia.com, dns1.networkutopia.com, NS)'}
+];
+var list=root.querySelector('.cwq-list'),score=root.querySelector('.cwq-score'),done={};
+Q.forEach(function(it,i){
+var c=document.createElement('div');c.className='cwq-card';
+var h='<p class="cwq-q">'+it.q+'</p><div>';
+it.o.forEach(function(o,j){h+='<button type="button" class="cwq-op" data-j="'+j+'">'+o+'</button>';});
+h+='</div><button type="button" class="cwq-chk">확인</button><p class="cwq-err"></p><p class="cwq-fb"></p>';
+c.innerHTML=h;list.appendChild(c);
+var sel=null,ops=c.querySelectorAll('.cwq-op'),err=c.querySelector('.cwq-err'),fb=c.querySelector('.cwq-fb'),chk=c.querySelector('.cwq-chk');
+Array.prototype.forEach.call(ops,function(b){b.onclick=function(){
+if(done[i]!==undefined)return;
+Array.prototype.forEach.call(ops,function(x){x.classList.remove('sel')});
+b.classList.add('sel');sel=+b.getAttribute('data-j');err.textContent='';
+}});
+chk.onclick=function(){
+if(done[i]!==undefined)return;
+if(sel===null){err.textContent='보기를 먼저 골라 주세요';return}
+done[i]=(sel===it.a);chk.disabled=true;
+Array.prototype.forEach.call(ops,function(x,j){x.classList.remove('sel');if(j===it.a)x.classList.add('ok');else if(j===sel)x.classList.add('no')});
+fb.innerHTML='<strong style="color:'+(done[i]?'#2e7d4f':'#ca1e08')+'">'+(done[i]?'정답!':'아쉬워요')+'</strong> · '+it.e;
+var n=Object.keys(done).length,s=0;for(var k in done){if(done[k])s++}
+score.textContent=n+'/'+Q.length+'문제 풂 · '+s+'개 정답';
+};
+});
+})();
+</script>
+{% endraw %}
