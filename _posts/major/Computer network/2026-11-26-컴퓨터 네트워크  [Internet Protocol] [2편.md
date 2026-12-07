@@ -22,8 +22,6 @@ IP 파트는 내용이 많아서 두 편으로 나눴는데, 이번 편이 훨�
 3. **Part 3 — IP Forwarding:** direct·indirect delivery, forwarding 기법, 호스트와 라우터의 datagram 처리, 예제 4개
 4. **Part 4 — Network Address Translation (NAT):** 사설 IP, 포트 번호로 주소 바꾸기, 장점과 논란
 
-라우터끼리 경로 정보를 주고받는 **IP routing**은 내용이 어려워서 나중에 따로 정리할게요.
-
 >그림은 한 장에 핵심 하나씩 담아서 클로드 그렸고, 문제들도 클로드한테 내달라고 부탁한 거예요!
 
 ---
@@ -37,9 +35,7 @@ IP 파트는 내용이 많아서 두 편으로 나눴는데, 이번 편이 훨�
 
 시작하기 전에 짚고 갈 게 있어요.<br>
 요즘은 **CIDR**가 거의 중심이고, classful addressing은 예전에 배운 사람들 머릿속에 남아 있는 개념이에요.<br>
-그 사이에 subnet addressing도 한동안 많이 쓰여서 용어가 시스템마다 섞여 있어요.
-
-그래서 밖에서는 용어를 너무 strict하게 쓸 필요는 없지만, 이 글에서는 classful → subnet → VLSM → CIDR를 **시간 순서대로 구분해서** 볼게요.
+ 이 글에서는 classful → subnet → VLSM → CIDR를 **시간 순서대로 구분해서** 볼게요.
 
 ### 1-1. Subnet addressing 다시 보기
 
@@ -58,8 +54,6 @@ subnet addressing도 과정은 거의 같은데, network mask 대신 <mark class
 
 그래서 잔머리를 굴린 게, <mark class="mint">host ID 일부를 내부에서만 network ID처럼 쓰는 것</mark>이에요.<br>
 이 부분이 <mark class="pink"><strong>subnet ID</strong></mark>고, network ID랑 subnet ID를 합친 **subnet address**를 라우팅할 때 network address 대신 조회해요.<br>
-(책에 따라 'subnetid'라고도 쓰고, 원래 RFC는 'subnet id'라고 써요.)
-
 ---
 
 ### 1-2. Variable-Length Subnet Mask (VLSM)
@@ -73,23 +67,24 @@ subnet addressing도 과정은 거의 같은데, network mask 대신 <mark class
 이 링크에는 랜카드가 딱 **두 개**뿐이에요. 250개 넘게 놓을 수 있는 subnet인데 point-to-point라서 IP 주소 두 개만 쓰는 거죠.<br>
 너무 아깝잖아요...
 
-그래서 나온 게 <mark class="pink"><strong>VLSM</strong></mark>이에요.<br>
+그래서 나온 게 <mark class="pink"><strong>VLSM(Variable-Length Subnet Mask)</strong></mark>이에요.<br>
 <mark class="mint">링크마다 subnet mask를 따로 설정할 수 있게 라우터 코드를 업데이트한 것</mark>이에요.<br>
 그림을 보면 같은 라우터인데 한쪽 랜카드는 **128.32.1.1/24**(subnet address 128.32.1.0), 다른 쪽은 **128.32.230.129/26**처럼 다르게 설정돼 있어요.
 
 앞에서는 기관 전체가 같은 mask를 써서 **전역 변수**처럼 한 번 세팅하면 끝이었는데, VLSM에서는 **랜카드마다** 따로 설정해요.<br>
-Windows 네트워크 설정 화면도 랜카드별로 IP 주소랑 subnet mask를 넣게 돼 있잖아요? 그게 바로 VLSM을 고려해서 만든 UI라서 그렇대요. 신기하죠 👀
 
 VLSM을 쓰면 sub-network마다 호스트 수를 다르게 줄 수 있어서 **더 세밀하게** 주소를 나눌 수 있어요.
 
+>즉, 각각의 링크별로 별도의 마스크를 두는게 VLSM 이랍니다~
 ---
 
 ### 1-3. Classless Inter-Domain Routing (CIDR)
 
-링크마다 subnet mask를 주고 나면 약간 충격적인 사실이 보여요.<br>
+링크마다 subnet mask를 주고 나면 의문점이 들지 않나요?<br>
 <mark>더 이상 클래스가 필요 없어요.</mark>
 
 VLSM의 원래 목적은 내부 네트워크를 쪼개는 거였어요. 밖으로 나가는 링크는 원래대로 클래스 기준이었을 거예요(128.32는 클래스 B니까 16비트).<br>
+즉 VLSM 시절에는 안쪽은 "적어서" 알고, 바깥은 "클래스로 계산해서" 아는 두 가지 방식이 섞여 있었어요.<br>
 근데 다른 링크에 mask를 따로 적었으면, 바깥 링크에도 똑같이 적는 건 하나도 안 어렵잖아요?<br>
 그럼 이 라우터는 클래스를 확인할 필요가 없어져요.
 
@@ -179,7 +174,7 @@ IP 주소랑 prefix length가 있으면 subnet address를 구할 수 있고, 그
 처음엔 바로 안 와닿을 수 있어요.<br>
 내가 네트워크 관리자라고 생각하고 머릿속으로 한 번 풀어 보면 금방 이해돼요. <mark>이런 주소 나누기 문제는 꼭 연습해 두기!</mark>
 
-이런건 문제로 풀어봐야 머리속에 박히겠죠?
+이런건 문제로 계속 풀어줘야 해요 (k-학생)
 
 {% include quiz-cidr-alloc.html %}
 
@@ -191,8 +186,6 @@ IP 주소랑 prefix length가 있으면 subnet address를 구할 수 있고, 그
 <mark class="mint">인터넷 라우터들을 트리 모양으로 보고 주소를 그 구조에 맞춰 주면, 라우터마다 저장하는 테이블 크기를 확 줄일 수 있어요.</mark><br>
 아래 라우터들의 경로를 **합쳐서 주소 하나로** 위 라우터에 알려 주는 방식이에요.
 
-RFC 2008에는 지금 크기의 인터넷까지 라우팅을 키울 수 있었던 검증된 방법은 계층적 라우팅뿐이라는 말도 있어요.
-
 #### ① 무작위 배정 vs 계층적 배정
 
 ![주소를 계층적으로 주면 테이블이 작아진다](/assets/img/major/computer-network/2026-11-26-컴퓨터%20네트워크%20%20%5BInternet%20Protocol%5D%20%5B2편%5D/2-7.png)
@@ -200,7 +193,7 @@ RFC 2008에는 지금 크기의 인터넷까지 라우팅을 키울 수 있었�
 - **왼쪽, 무작위 배정:** 위치랑 상관없이 주소를 줬어요. 라우터 19.12.4.8은 아래 주소들 사이에 규칙이 없으니까 하나하나 다 적어야 해요. **9개 엔트리**가 필요하고, 이걸 다른 라우터랑 공유하는 오버헤드도 엄청 커요.
 - **오른쪽, 위치에 맞춘 배정:** 위쪽 라우터가 19.0.0.1이고 아래는 전부 19로 시작해요. 두 번째 자리로 19.1, 19.2를 나누고, 그 아래는 세 번째 자리로 또 나눠요. 그래서 19.0.0.1은 **19.1, 19.2, 나머지** 이렇게 **3개**면 끝!
 
-9개가 3개로..! 엄청나네요.
+
 
 #### ② 인천 비유
 
@@ -222,7 +215,7 @@ R3도 똑같이 **200.10.128.0/17**을 알리고, R1은 이 둘을 또 합쳐서
 <mark class="mint">위로 올라갈수록 엔트리가 합쳐져서 줄어드는 것</mark>, 이게 route aggregation이고, sub-network의 반대라는 뜻으로 <mark class="pink"><strong>supernetting</strong></mark>이라고도 해요.
 
 >같은 시나리오로 실제 라우터 테이블이 어떻게 압축되는지도 볼 수 있는데요,
-> <br>next-hop이나 default router가 나와서 Part 3을 보고 나서 보면 바로 이해돼요. 여기선 자세히 안 다루지만 **시험에는 나올 수 있대요!**
+> <br>next-hop이나 default router가 나와서 Part 3을 보고 나서 보면 바로 이해돼요.
 {:.warn}
 
 ---
@@ -230,7 +223,6 @@ R3도 똑같이 **200.10.128.0/17**을 알리고, R1은 이 둘을 또 합쳐서
 ### 1-7. 특수 목적 주소 (IPv4 Special-Purpose Addresses)
 
 주소 중에는 **특수 목적**으로 쓰여서 일반 주소로 안 주는 범위가 있어요.<br>
-흔히 보는 특수 주소 표는 조금 오래된 버전이 많아요. 다 외울 필요는 없고 상식으로 알아 두면 돼요.
 
 #### ① host ID가 전부 0 / 전부 1
 
@@ -240,7 +232,7 @@ R3도 똑같이 **200.10.128.0/17**을 알리고, R1은 이 둘을 또 합쳐서
 
 표에서 host ID가 **−1**이면 특정 목적의 주소라는 뜻이에요.<br>
 "−1이 어떻게 나와요?" 싶은데, C 언어에서 32비트 int에 −1을 넣고 unsigned int로 바꿔 보면 2의 보수 때문에 **모든 비트가 1**이에요.<br>
-host ID 길이가 매번 달라서 그냥 −1로 퉁쳐서 써 둔 거래요. 오 이렇게 표기하는구나 했어요ㅎㅎ
+host ID 길이가 매번 달라서 그냥 −1로 퉁쳐서 써 둔 거래요. 
 
 - <mark class="pink"><strong>host ID가 모두 1:</strong></mark> 그 네트워크 전체에 **broadcast**
 - <mark class="pink"><strong>host ID가 모두 0:</strong></mark> 그 **네트워크 자체**를 가리킴
@@ -253,11 +245,13 @@ host ID 길이가 매번 달라서 그냥 −1로 퉁쳐서 써 둔 거래요. �
 
 network ID가 **127**이면 <mark class="pink"><strong>loopback</strong></mark> 주소예요.<br>
 전기전자 쪽에서 출력 단자에서 입력 단자로 케이블을 꽂아서, 장비가 자기가 낸 신호를 받을 수 있는지 테스트하는 걸 loopback이라고 한대요.
+약간 보조배터리 무한 충전 느낌?ㅋㅎㅎㅋㅎㅋ
+![img.png](/assets/img/major/computer-network/2026-11-26-컴퓨터-네트워크-internet-protocol-2편/internet-protocol-2-1.png)
+
 
 **내 컴퓨터 안의 다른 프로세스**한테 데이터를 보내고 싶을 때 써요. 대표가 **127.0.0.1**이죠.<br>
 destination을 127.x로 적어 보내면 네트워크 계층이 바로 다른 쪽으로 넘겨줘요.<br>
 <mark class="mint">데이터 링크나 physical 계층으로는 안 내려가서 밖에서는 이 packet이 안 보여요.</mark><br>
-Unix 계열은 보통 이걸 디바이스 드라이버(loopback interface)로 구현한대요. 모든 운영체제가 그런 건 아니고요.
 
 #### ③ 0.0.0.0 (all-zero address)
 
@@ -265,7 +259,7 @@ Unix 계열은 보통 이걸 디바이스 드라이버(loopback interface)로 �
 
 0.0.0.0은 **자기 자신**을 가리킬 때도 써요.<br>
 아직 IP를 못 받았을 때 자기 대신 0.0.0.0을 적는 거예요. 예를 들어 IP가 없는 기기가 DHCP 서버한테 물어볼 때 source를 0.0.0.0, destination을 255.255.255.255로 보내요.<br>
-DHCP는 나중에 다시 나온대요!
+DHCP는 나중에 다룰게용 !
 
 #### ④ Limited broadcast와 directed broadcast
 
@@ -296,9 +290,9 @@ DHCP는 나중에 다시 나온대요!
 
 컴퓨터 구조로 보면 이렇게 생겼어요.
 
-- **Routing processor:** 일종의 **CPU**예요. 절차적인 코드가 돌면서 라우터 정보를 주고받고 업데이트해요. 진짜 라우터 장비는 인텔 CPU를 거의 안 쓰고, 저가형 공유기는 **ARM CPU**를 쓰는 경우도 많대요.
+- **Routing processor:** 일종의 **CPU**예요. 절차적인 코드가 돌면서 라우터 정보를 주고받고 업데이트해요. 
 - **High-speed switching fabric:** <mark class="mint">입력 포트로 들어온 packet의 차선을 바꿔서 출력 포트로 보내는 연결이 직물(fabric) 같아서</mark> 이렇게 불러요. 보통 **ASIC**(주문형 반도체)으로 만들고, 이게 싸게 풀려서 공유기 정도는 쉽게 만들 수 있게 됐대요.
-- **Input / output ports:** packet이 오면 헤더를 보고 어느 output port로 보낼지 판단해요. 대형 라우터는 이 부분이 랜카드처럼 따로 돼 있는 경우가 많대요.
+- **Input / output ports:** packet이 오면 헤더를 보고 어느 output port로 보낼지 판단해요. 대형 라우터는 이 부분이 랜카드처럼 따로 돼 있는 경우가 많아요.
 
 비유하면 교차로(roundabout)가 있고, 관제 센터(station manager), 들어오는 톨게이트(entry stations), 나가는 길(exit roads)이 있는 모습이에요.
 
@@ -315,15 +309,16 @@ switching fabric 앞부분을 확대해 볼게요.
 - **Lookup, forwarding:** 라우터니까 **IP 헤더**를 보고, input port 메모리에 있는 forwarding table에서 나갈 포트를 찾아요("match plus action"). 그리고 switching fabric으로 넘기는 게 **forwarding**이에요.
 - **Queueing:** 교차로에 차가 밀리듯 packet이 쌓이면 바로 못 들어가고 기다려요. 이게 <mark class="pink"><strong>input port queueing</strong></mark>이에요.
 
+>**decentralized switching (분산 스위칭)<br>**
+> 출력 포트를 정하는 일을 가운데 CPU 한 곳에서 하지 않고, 입력 포트마다 각자 해요. 그래서 "분산"이에요.
+> <br>
 ---
 
 ### 2-3. Queueing delay는 어디서 생길까
 
 ![Queueing delay는 주로 output port에서 생긴다](/assets/img/major/computer-network/2026-11-26-컴퓨터%20네트워크%20%20%5BInternet%20Protocol%5D%20%5B2편%5D/2-15.png)
 
-고급 라우터는 input queueing을 줄이는 기법이 많고 대부분 빨라서, queueing delay에서 input queue 영향은 비교적 작대요.
 
-여기서 하나 더!<br>
 <mark>queueing delay의 제일 큰 원인은 output port의 queue예요.</mark><br>
 나가는 링크 rate가 들어오는 속도보다 훨씬 느린 경우가 많아서 뒤쪽에서 많이 기다리게 돼요.
 
@@ -333,8 +328,6 @@ switching fabric 앞부분을 확대해 볼게요.
 
 - **Destination-based forwarding:** 예전 방식이에요. **도착지 IP 주소만** 보고 output port를 정해요.
 - **Generalized forwarding:** 더 일반화해서, **SDN**처럼 헤더의 아무 필드나 보고 forwarding 규칙을 만들 수 있어요.
-
-이건 참고만 하고 넘어가도 된대요.
 
 ---
 
@@ -381,7 +374,7 @@ switching fabric 앞부분을 확대해 볼게요.
 - **인천 미추홀구 용현동:** 미추홀구랑 용현동 둘 다 맞지만, 용현동까지 맞는 게 더 기니까 **1번**
 
 미추홀구 주소 중에 용현동만 아니면 전부 2번으로 가요.<br>
-<mark>구체적으로 적은 규칙은 예외처럼 먼저, 나머지는 짧게 맞는 것 중 제일 긴 걸로!</mark><br>
+<mark>구체적으로 적은 규칙은 예외처럼 먼저, 예외가 안 맞으면 남은 것 중 가장 길게 맞는 것으로!<br></mark>
 그래서 범위로는 여러 줄이던 테이블을 **몇 줄**로 깔끔하게 적을 수 있어요. 비유로 들으니까 확 와닿았어요 🥹
 
 #### ② 비트로 다시 보기
@@ -432,7 +425,6 @@ indirect delivery를 하려면 목적지마다 **전달해 줄 다음 라우터*
 B나 C는 R1을 거치고, 다른 쪽 D는 R2로 보내야 하는 식이에요.
 
 - <mark class="pink"><strong>Next-hop router:</strong></mark> 이 다음 라우터를 부르는 이름이에요.
-- <mark class="pink"><strong>Gateway:</strong></mark> 좀 덜 이론적인 표현이에요. 내 기관의 **관문**으로 밖에 내보낸다는 비유예요.
 - <mark class="pink"><strong>Default router:</strong></mark> 아는 호스트 몇 개는 표로 외울 수 있어도 전 세계 호스트를 다 적을 순 없잖아요. 그래서 **모르는 나머지는 기본 라우터 하나로** 보내요.
 
 앞에서 본 테이블에 default가 적혀 있던 이유가 이거였어요!
@@ -440,9 +432,7 @@ B나 C는 R1을 거치고, 다른 쪽 D는 R2로 보내야 하는 식이에요.
 ---
 
 ### 3-3. Forwarding 기법
-
-direct·indirect, gateway, default router 같은 개념은 처음부터 정해진 게 아니라 연구자들이 나중에 이론으로 정리한 거래요.<br>
-그래서 Forouzan의 『TCP/IP Protocol Suite』 같은 책은 **테이블을 줄이기 위한 forwarding 기법**을 하나씩 나눠서 설명해요. 테이블에 뭘 적느냐의 관점에서 다시 볼게요.
+ Forouzan의 『TCP/IP Protocol Suite』 같은 책은 **테이블을 줄이기 위한 forwarding 기법**을 하나씩 나눠서 설명해요. 테이블에 뭘 적느냐의 관점에서 다시 볼게요.
 
 #### ① Route method vs next-hop method
 
@@ -506,9 +496,14 @@ datagram은 **밖(데이터 링크)에서 올라올 수도** 있고, TCP나 UDP�
 호스트에는 **routing table(forwarding table)** 이 있고, datagram을 받을 때마다 이걸 확인해요.<br>
 참고로 Unix에서 (kernel IP) routing table이라고 부르는 걸 요즘 책은 forwarding table, RFC는 FIB(forwarding information base)라고 불러요.
 
-1. **내가 받아야 하는 거면 → protocol 필드 보고 위로!** destination이 내 IP 중 하나거나 multicast·broadcast라서 내가 받아야 할 때예요. 다시 아래로는 안 내려가요.
-2. **아니면 → forwarding function으로.** 밖 어딘가로 가야 해요. direct면 데이터 링크로 넘기기만 하면 되고, 아니면 indirect예요.
-3. **버려야 하는 경우.** TTL이 0이 되는 경우처럼 버려야 할 때가 있어요. forwarding이 허용 안 된 호스트도 조용히 버려요. 이때 source한테 왜 버렸는지 알려 주는 **ICMP 메시지**를 보낼 수 있어요. ICMP는 다음 글에서 자세히!
+![img_1.png](/assets/img/major/computer-network/2026-11-26-컴퓨터-네트워크-internet-protocol-2편/internet-protocol-2-2.png)
+
+1. **내가 받아야 하는 거면 → protocol 필드 보고 위로!** 
+   - destination이 내 IP 중 하나거나 multicast·broadcast라서 내가 받아야 할 때예요. 다시 아래로는 안 내려가요.
+2. **아니면 → forwarding function으로.** 
+   - 밖 어딘가로 가야 해요. direct면 데이터 링크로 넘기기만 하면 되고, 아니면 indirect예요.
+3. **버려야 하는 경우.** 
+   - TTL이 0이 되는 경우처럼 버려야 할 때가 있어요. forwarding이 허용 안 된 호스트도 조용히 버려요. 이때 source한테 왜 버렸는지 알려 주는 **ICMP 메시지**를 보낼 수 있어요. ICMP는 다음 글에서 자세히!
 
 ---
 
@@ -532,134 +527,10 @@ datagram은 **밖(데이터 링크)에서 올라올 수도** 있고, TCP나 UDP�
 - forwarding의 핵심 알고리즘은 **longest prefix matching**이에요.
 - 설정 때문에 **같은 길이로 여러 엔트리가 동시에 맞으면**, 대부분은 **먼저 찾은 것(first entry)** 을 써요. 그중 하나를 골라 **load balancing**하는 구현도 있대요.
 - IP forwarding은 <mark class="pink"><strong>hop-by-hop</strong></mark>이에요. 라우터 하나가 전체 경로를 다 알지는 않아요.
-- forwarding table은 다른 라우터랑 정보를 주고받으며 업데이트돼요. 이때 쓰는 게 <mark class="pink"><strong>routing protocol</strong></mark>이고 RIP, OSPF, BGP, IS-IS가 유명해요. 여기서는 자세히 안 다루지만 통신사나 네트워크 엔지니어가 목표면 공부해 두면 좋아요.
+- forwarding table은 다른 라우터랑 정보를 주고받으며 업데이트돼요. 이때 쓰는 게 <mark class="pink"><strong>routing protocol</strong></mark>이고 RIP, OSPF, BGP, IS-IS가 유명해요.
 
->**집에 있는 공유기는요?**
-> <br>유무선 공유기나 L3 스위치는 **routing protocol을 보통 지원 안 해요.** 100만 원짜리라도 대부분 그렇대요! 홈 네트워크는 통신사가 집까지 알아서 보내 준다고 가정하고 만들어서, 다른 라우터랑 얘기할 이유가 없대요.
-{:.tip}
-
-#### ③ Routing table vs forwarding table
-
-요즘 네트워크 분야는 forwarding과 routing을 구분하는데, 예전 시스템이나 책은 크게 구분을 안 했어요.<br>
-대표적인 게 Forouzan의 『TCP/IP Protocol Suite』예요. 여기 나오는 routing table은 **요즘 의미로 거의 다 forwarding table**이에요.
-
-그래서 이 글에서도 둘을 굳이 구분하지 않을게요. **시험에서도 구분하라고 안 한대요.** 다만 현업에서는 구분해서 쓴다는 것만 알아 두기!
-
----
-
-### 3-6. 예제 1: 그림만 보고 R1의 forwarding table 만들기
-
-![그림만 보고 R1의 forwarding table 만들기](/assets/img/major/computer-network/2026-11-26-컴퓨터%20네트워크%20%20%5BInternet%20Protocol%5D%20%5B2편%5D/2-25.png)
-
-<mark>시험에 자주 나오는</mark> 유형이에요. 그림만 보고 R1 테이블을 만들어 볼게요!
-
-1. **칸 정하기.** Destination, Mask, Next hop, Interface 네 칸이 있어야 완전한 테이블이에요.
-2. **R1에 직접 붙은 네트워크 채우기.** 그림에 네트워크 주소랑 prefix length가 있으니 4개를 destination으로 적어요. mask는 원래 255.255.255.128처럼 써야 하지만 /25처럼 써도 돼요.
-3. **Next hop은 비우고 interface만.** 직접 붙은 네트워크는 direct라서 next hop이 없어요. 대신 나갈 랜카드는 적어요. 180.70.65.128/25는 m0, 201.4.16.0/22는 m1, 201.4.22.0/24는 m3, 180.70.65.192/26은 m2예요.
-4. **외부 인터넷은 default로.** 0.0.0.0으로 적기도 하지만 "default, default"로 적어도 괜찮대요.
-5. **Default의 next hop.** 이건 indirect예요. 아래쪽 라우터 옆에 적힌 **180.70.65.200**을 그 라우터 랜카드 주소로 보면 돼요. 가는 인터페이스는 **m2**예요.
-
-| Destination | Mask | Next hop | Interface |
-| --- | --- | --- | --- |
-| 180.70.65.192 | /26 | – | m2 |
-| 180.70.65.128 | /25 | – | m0 |
-| 201.4.22.0 | /24 | – | m3 |
-| 201.4.16.0 | /22 | – | m1 |
-| default | default | 180.70.65.200 | m2 |
-
-완성! 엔트리 순서는 상관없지만, 보통 mask가 긴 순서로 정렬해 둬요.
-
-여기서 4번 default 줄을 제일 많이 빠뜨린대요. 직접 붙은 네트워크만 적고 끝내면 안 돼요!
-
----
-
-### 3-7. 예제 2·3: longest prefix matching 손으로 풀기
-
-packet이 R1에 왔을 때 어떻게 forwarding하는지 설명하는 문제예요.<br>
-엔트리마다 **네트워크 주소랑 mask로 맞는지** 확인하고, 여러 개 맞으면 **prefix가 제일 긴 것**으로 보내요.
-
-제가 쓴 풀이법은 이거예요. 제일 효율적이거나 실제 라우터 구현은 아니지만 손으로 풀기엔 딱이에요.<br>
-<mark class="mint">맨 위 엔트리부터 하나씩 맞는지 보고, 몇 비트 맞았는지 옆에 적어 두고, 다 적은 다음 제일 긴 걸 고르기!</mark>
-
-#### ① 목적지 180.70.65.140
-
-![180.70.65.140: 네 번째 옥텟 비교](/assets/img/major/computer-network/2026-11-26-컴퓨터%20네트워크%20%20%5BInternet%20Protocol%5D%20%5B2편%5D/2-26.png)
-
-- **180.70.65.192/26:** 앞 세 옥텟은 맞아요. /26이니까 네 번째 옥텟 **앞 2비트**를 봐요. 192 = 128 + 64 = **11**000000이고(클래스 C 시작이 192라 외워 두면 좋대요), 140은 **10**001100이에요. 11 ≠ 10이라 **불일치**
-- **180.70.65.128/25:** 앞 1비트만 봐요. 128 = **1**0000000, 140 = **1**0001100. **일치, 25비트!**
-- **201.x 두 개:** 첫 옥텟부터 달라서 불일치
-- **default:** 0비트 매칭으로 봐요
-
-25비트랑 0비트 중에 더 긴 25비트, 그래서 **m0**로 보내요. 성공!
-
->**140을 2진수로 빨리 바꾸는 법**
-> <br>2로 계속 나눠도 되지만 큰 수부터 들어가는지 보는 게 빨라요. 140은 128이 들어가니까 첫 비트 1, 남은 건 12. 12에는 64, 32, 16이 안 들어가니 0, 0, 0. 12 = 8 + 4라서 1100. 그래서 **10001100**!
-{:.tip}
-
-mask가 긴 순서로 정렬돼 있으면 두 번째에서 멈춰도 되는데요,<br>
-<mark>뒤에 더 긴 게 맞을 수도 있으니 나머지 엔트리도 꼭 확인하기!</mark>
-
-#### ② 목적지 201.4.22.35
-
-![201.4.22.35: 세 번째 옥텟 비교](/assets/img/major/computer-network/2026-11-26-컴퓨터%20네트워크%20%20%5BInternet%20Protocol%5D%20%5B2편%5D/2-27.png)
-
-- **180.70.x 두 개:** 딱 봐도 불일치
-- **201.4.22.0/24:** 세 옥텟만 맞으면 돼요. **일치, 24비트!**
-- **201.4.16.0/22:** 201.4는 맞았어요. 앞 두 옥텟이 16비트니까 세 번째 옥텟 **앞 6비트**를 봐요. 22 = 16 + 4 + 2 = **000101**10, 16 = **000100**00. 6비트가 달라서 **불일치**
-- **default:** 0비트
-
-제일 긴 건 24비트라서 **m3**로 보내요. 이것도 완료!
-
-다른 주소로도 손에 익혀볼까요? 이런건 문제로 풀어봐야 머리속에 박히겠죠?
-
-{% include quiz-lpm.html %}
-
----
-
-### 3-8. 예제 4: forwarding table만 보고 토폴로지 그리기
-
-![테이블만 보고 토폴로지 그리기](/assets/img/major/computer-network/2026-11-26-컴퓨터%20네트워크%20%20%5BInternet%20Protocol%5D%20%5B2편%5D/2-28.png)
-
-이번엔 반대로 R1 테이블만 보고 그림을 그려 볼게요.
-
-| Mask | Network | Next hop | Interface |
-| --- | --- | --- | --- |
-| /26 | 140.6.12.64 | 180.14.2.5 | m2 |
-| /24 | 130.4.8.0 | 190.17.6.2 | m1 |
-| /16 | 110.70.0.0 | – | m0 |
-| /16 | 180.14.0.0 | – | m2 |
-| /16 | 190.17.0.0 | – | m1 |
-| default | default | 110.70.4.6 | m0 |
-
-1. **R1이랑 인터페이스부터.** m0, m1, m2가 있으니까 R1에서 선을 세 개 빼요.
-2. **Next hop 있는 엔트리 → indirect.** 140.6.12.64/26은 m2 쪽이고 next hop이 180.14.2.5예요. m2 쪽에 **180.14.2.5 라우터**가 있고 그 뒤에 140.6.12.64/26이 있는 거죠. 130.4.8.0/24도 똑같이 m1 쪽 **190.17.6.2** 라우터 뒤에 있어요.
-3. **Next hop 없는 엔트리 → R1에 직접 붙은 네트워크.** 110.70.0.0/16은 m0, 190.17.0.0/16은 m1, 180.14.0.0/16은 m2예요. 그리고 next-hop 라우터 주소 190.17.6.2와 180.14.2.5가 각각 190.17.0.0/16, 180.14.0.0/16 안에 들어 있죠? 그 라우터들이 R1이랑 같은 네트워크에 붙어 있다는 뜻이에요.
-4. **Default → 나머지 인터넷.** m0 쪽에 랜카드가 **110.70.4.6**인 라우터가 있고, R1은 이 default router로 나머지 인터넷에 가요.
-
->**실수하기 쉬운 부분!**
-> <br>next-hop 라우터랑 130.4.8.0 네트워크가 **바로 붙어 있다고 착각하면 안 돼요.** R1이 가진 정보로는 그 사이를 몰라요. 바로 붙어 있을 수도, 아닐 수도 있어요. 그래서 **구름(Unknown)으로 그리는 게 정답**이에요.
-{:.warn}
-
-이런 테이블을 보고 그림을 그릴 수 있게 **꼭 연습**해 두기! 시험에 충분히 나올 수 있고, 그리면서 forwarding 개념을 얼마나 이해했는지도 확인할 수 있어요.
-
----
-
-### 3-9. Multi-homed host [Optional]
-
->시험에 안 나와요!
-{:.warn}
-
-스마트폰은 Wi-Fi랑 LTE·5G를 같이 쓰잖아요. 둘은 서로 다른 데이터 링크 기술이에요.<br>
-컴퓨터 하나가 두 네트워크에 동시에 붙으면 지금까지 얘기가 훨씬 복잡해지는데, 이런 호스트를 <mark class="pink"><strong>multi-homed host</strong></mark>라고 해요.<br>
-학부에서는 보통 안 다뤄서, 관심 있는 사람만 찾아보면 돼요.<br>
-(RFC 1122의 strong/weak host model이 나오는데, 기본값이 Linux는 weak, 최신 Windows는 strong이래요.)
-
----
 
 ## Part 4. 주소 변환 (Network Address Translation, NAT)
-
-<mark class="pink"><strong>NAT</strong></mark>는 거의 모든 공유기에 들어 있고, 인터넷 역사에서 꽤 중요한 기술이에요.<br>
-네트워크 **면접 질문**으로도 충분히 나올 수 있대요. 꼭 기억해 두기!
 
 ### 4-1. NAT가 해결하려는 상황
 
@@ -688,7 +559,7 @@ mask가 긴 순서로 정렬돼 있으면 두 번째에서 멈춰도 되는데�
 
 #### ① 가면 비유
 
-여기서 잠깐 멈추고 어떻게 풀지 직접 고민해 보세요. 저도 생각해 봤는데..!<br>
+생각해 봤는데..!<br>
 이건 **가면을 쓰는 상황**이랑 비슷해요. 공유기의 공인 IP라는 가면이 하나 있고, 안에는 서로 다른 조직원들이 있어요.<br>
 조직원들이 밖이랑 얘기할 때 가면을 쓰면, 안에서는 구분되지만 밖에서는 다 같은 사람으로 보여요.
 
@@ -711,8 +582,22 @@ mask가 긴 순서로 정렬돼 있으면 두 번째에서 멈춰도 되는데�
 3. 서버는 S랑 D만 바꿔서 **138.76.29.7:5001**로 답장해요.
 4. 공유기가 표를 보고 "5001번은 10.0.0.1의 3345였지!" 하고 **10.0.0.1:3345**로 바꿔서 넘겨줘요.
 
-짠! 원래 프로그램으로 잘 돌아왔어요.<br>
+
 이렇게 나갈 때마다 정보를 바꿔치기하는, 가면 쓰는 작업으로 주소를 바꾸는 게 **Network Address Translation**이에요.
+
+즉,<br>
+①  <mark class="pink">핵심은 (IP, port) "쌍"으로 바꾼다는 것<br></mark>
+IP 주소만 바꾸면 주인을 구분 못 해요. 그래서 IP와 port를 한 쌍으로 같이 바꿔요.
+
+
+②  <mark class="pink">규칙 1: 나갈 때 → 출발지(S)를 바꿔요.<br></mark>
+공유기는 목적지 주소를 보고 "이건 밖으로 나가는 거네" 하고 알아요. 그대로 내보내면 사설 주소라 답장이 못 돌아오니까, 출발지를 (공인 IP, 새 port)로 바꿔서 내보내요.<br>
+
+③ <mark class="pink"> 규칙 2: 바꾼 내용을 표에 적어 둬요.<br></mark>
+가면을 씌울 때마다 "5001번 가면 = 10.0.0.1의 3345" 하고 기록하는 거예요.
+
+④  <mark class="pink">규칙 3: 들어올 때 → 목적지(D)를 바꿔요.<br></mark>
+답장의 목적지 138.76.29.7:5001을 보고 표를 찾아서 10.0.0.1:3345로 바꿔 넣어 줘요. 그럼 10.0.0.1에서 돌고 있던 그 프로그램(3345번 port)까지 정확히 도착해요.
 
 ---
 
@@ -720,9 +605,19 @@ mask가 긴 순서로 정렬돼 있으면 두 번째에서 멈춰도 되는데�
 
 장점도 정리해 볼게요. **여기서도 시험 문제가 나올 수 있대요**...
 
-- **IP 공유:** 공인 IP 하나로 모든 기기가 써요. 사용자 입장에선 좋죠. ISP도 주소를 아낄 수 있지만, 원래 IP마다 돈을 받고 싶었던 ISP한테는 손해일 수도 있대요.
-- **내부 주소를 자유롭게 변경:** 표는 packet이 나가고 들어올 때만 적어요. 그래서 안쪽 주소는 **밖에 안 알리고** 마음대로 바꿔도 돼요. (반대로 내부 주소를 안 바꾸고 ISP만 바꿀 수도 있어요.)
-- **보안:** 표에 없는 외부 접근은 안으로 넣어 줄 방법이 없어요. 밖에서 안쪽 기기에 **직접 접근할 수 없어요.**
+1. 공인 IP 하나로 다 해결 
+   - 사용자 입장에선 공인 IP 하나를 여러 기기가 나눠 쓰니 좋죠.
+   - IP 주소는 ISP도 돈 주고 받아 오는 거라 아낄 수 있다는 점은 장점이에요. 그런데 원래 주소 하나당 돈을 받고 싶었던 ISP한테는 손해겠죠.
+
+2. 안쪽 주소는 마음대로 바꿔도 돼요.
+   - 바깥에 보이는 건 공인 주소 하나뿐이고, 안쪽 주소는 공유기의 NAT 표에만 적혀 있어요. 그것도 packet이 나가고 답장이 올 때만 잠깐요. 그래서 안쪽 주소를 바꿔도 바깥 누구에게도 알릴 필요가 없어요. 공인 주소였다면 바꾸는 절차가 복잡했을 거래요.
+
+3. ISP를 바꿔도 안쪽은 그대로
+   - 통신사를 SK에서 KT로 바꾸면 공인 주소만 바뀌어요. 
+   - 집 안 기기들은 192.168.0.x 그대로 써도 돼요. 공유기 바깥쪽 주소 하나만 바꾸면 끝이에요.
+
+4. 보안
+   - 바깥에서 안쪽 기기로 먼저 packet을 보낼 방법이 없어요. 공유기는 NAT 표에 기록이 있는 답장만 안으로 넣어 주거든요. 기록에 없는 낯선 packet은 누구에게 줄지 몰라서 못 넣어요. 결과적으로 외부 공격자가 내 노트북을 직접 찾아오기 어려워져요.
 
 >공유기의 **port forwarding**은 NAT의 역할이 아니에요.
 > <br>밖에서 온 packet을 특정 기기로 넘겨주는 기능인데, 여기서는 따로 다루지 않을게요. port forwarding을 안 쓰면 NAT 덕분에 오히려 보안이 좋아지는 셈이에요.
@@ -738,43 +633,17 @@ mask가 긴 순서로 정렬돼 있으면 두 번째에서 멈춰도 되는데�
 
 - **계층 위반:** 라우터는 3계층까지만 처리한다고 배웠는데, NAT는 **4계층 정보인 포트 번호**를 써요. 계층을 넘나들면 protocol layering을 만든 의미가 없어져요.
 - **IPv6 보급 방해:** IPv6는 43억 개밖에 없는 주소 문제를 해결하려고 만든 거예요. 근데 싼 공유기만 달면 바로 해결되는데, IPv6는 전 세계 라우터를 다 바꿔야 하잖아요. 그러니 **IPv6를 굳이 쓸 이유가 없어져요.**
-- **End-to-end argument 위반:** 네트워크 계층 장비가 포트 번호를 건드려요. 자세히는 안 다뤘어요.
-- **NAT traversal 문제:** 토렌트 같은 **P2P** 앱은 한 컴퓨터가 클라이언트이면서 서버예요. 서버면 밖에서 아무 때나 들어올 수 있어야 하는데 NAT 뒤에는 마음대로 못 들어와요. 그래서 **NAT traversal** 기술이 따로 연구된대요. TCP 동시 개방(simultaneous open) 때 FYI로 잠깐 나왔던 단어예요!
+- **End-to-end argument 위반:** 네트워크 계층 장비가 포트 번호를 건드려요. 
+- **NAT traversal 문제:** 토렌트 같은 **P2P** 앱은 한 컴퓨터가 클라이언트이면서 서버예요. 서버면 밖에서 아무 때나 들어올 수 있어야 하는데 NAT 뒤에는 마음대로 못 들어와요. 
 
 네트워크 연구자 입장에서 NAT는 **기분이 복잡한 기술**이래요.<br>
 공유기 보급엔 엄청 기여했지만, IPv6를 만든 사람들 입장에서는 세상을 한 세대 바꿀 기술이 NAT 때문에 못 퍼진 셈이니까요ㅜㅜ
 
 >그래도 NAT는 지금 쓰이고 있고 앞으로도 남을 거래요(here to stay).
-> <br>홈 네트워크로 설명했지만 **기관 네트워크**나 **4G/5G 셀룰러 네트워크**에서도 같은 문제가 생겨요. 환경마다 쓰는 방식이 조금씩 달라서, 통신사 쪽을 생각하면 여기 설명만으로는 부족할 수 있대요.
+> <br>홈 네트워크로 설명했지만 **기관 네트워크**나 **4G/5G 셀룰러 
+> 네트워크**에서도 같은 문제가 생겨요. 
 {:.note}
 
----
-
-## Part 5. IPv6 터널링 (IPv6 Tunneling) [Optional]
-
->시험에 안 나와요! 개념만 가볍게 보고 갈게요.
-{:.warn}
-
-IPv4가 깔린 세상에서 IPv6를 쓰는 사람들이 있다고 해 볼게요.<br>
-IPv6랑 IPv4는 직접 통신이 안 되는데, IPv6 컴퓨터끼리는 통신할 수 있어야 하잖아요. 문제는 중간에 **IPv4만 있는 구간**이 있을 수 있다는 거예요.
-
-### 5-1. Tunneling: packet 안의 packet
-
-![IPv6 tunneling: IPv4 datagram 안에 IPv6 datagram을 넣는다](/assets/img/major/computer-network/2026-11-26-컴퓨터%20네트워크%20%20%5BInternet%20Protocol%5D%20%5B2편%5D/2-33.png)
-
-이걸 해결하는 게 <mark class="pink"><strong>tunneling</strong></mark>이에요.<br>
-<mark class="mint">IPv6 datagram을 IPv4 datagram 안에 넣어서(packet within a packet) IPv4인 척 보내고</mark>, IPv6랑 IPv4를 둘 다 아는 라우터 사이를 지나가게 해요.<br>
-그림에서는 B랑 E 사이에 터널이 생겨서 A가 F까지 갈 수 있어요.
-
-깊게 들어가면 꽤 재밌대요. 요즘 많이 쓰는 **VPN**도 결국 이걸 확장한 기술이라고 생각하면 돼요!
-
----
-
-### 5-2. IPv6 보급 현황
-
-구글 통계로는 구글에 접속하는 클라이언트 중 약 **40%** 가 IPv6를 써요(2023년).<br>
-개발된 지 **25년이 넘었는데** 아직 이 정도래요...<br>
-<mark>그 이유 중 하나가 바로 NAT였다는 것 정도는 기억해 두기!</mark>
 
 ---
 
@@ -799,7 +668,6 @@ IPv6랑 IPv4는 직접 통신이 안 되는데, IPv6 컴퓨터끼리는 통신�
 | 공유기 | routing protocol(RIP, OSPF, BGP, IS-IS)을 보통 지원 안 함 |
 | NAT | (사설 IP, 포트) ↔ (공인 IP, 새 포트)를 translation table로 변환 |
 | NAT 논란 | 계층 위반, IPv6 보급 방해, end-to-end 위반, NAT traversal |
-| [Optional] | multi-homed host, IPv6 tunneling (packet within a packet, VPN의 바탕) |
 
 [중요한것!]
 
