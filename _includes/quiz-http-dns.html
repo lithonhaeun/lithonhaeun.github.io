@@ -17,7 +17,7 @@
 .cwq .cwq-score{font-size:15px;font-weight:700;color:var(--ink);margin:4px 0 0}
 </style>
 <div class="cwq-cond">
-HTTP 7문제 + DNS 5문제예요.<br>
+HTTP 7문제 + DNS 8문제 + DHCP·종합 5문제예요.<br>
 계산 문제는 RTT = 10 ms로 두고, 연결을 닫는 시간은 빼고 생각해요.
 </div>
 <div class="cwq-list"></div>
@@ -38,7 +38,15 @@ var Q=[
 {q:'9. www.google.com의 TLD는?',o:['www','google','google.com','.com'],a:3,e:'맨 뒤에 있는, 범위가 제일 넓은 도메인이 TLD예요. 그래서 .com이에요. google은 second-level domain이에요.'},
 {q:'10. local DNS server가 root DNS server에 gaia.cs.umass.edu를 물었다. root가 보통 돌려주는 답은?',o:['gaia.cs.umass.edu의 IP 주소','.edu TLD 서버에 물어보라는 답','umass.edu 서버의 IP 주소','"모른다"는 답만 하고 끝'],a:1,e:'root는 모든 주소를 기억하지 않아요. 대신 ".edu는 TLD 서버에 물어봐"라고 다음 서버를 알려 줘요. 이렇게 다음 서버만 알려 주는 방식이 iterated query예요.'},
 {q:'11. type = A인 resource record에서 name과 value는?',o:['name: 도메인, value: name server의 hostname','name: hostname, value: IP 주소','name: 별명, value: 진짜 이름','name: 도메인, value: 메일 서버 이름'],a:1,e:'A record는 hostname → IP 주소예요. 예: (dns1.networkutopia.com, 212.212.212.1, A)'},
-{q:'12. type = NS인 resource record의 value에는 보통 무엇을 적을까?',o:['그 도메인의 IP 주소','그 도메인을 책임지는 authoritative name server의 hostname','캐시에 둘 시간(TTL)','root 서버 주소'],a:1,e:'NS record는 도메인 → 그 도메인을 책임지는 name server예요. IP 주소가 아니라 보통 hostname을 적어요. 예: (networkutopia.com, dns1.networkutopia.com, NS)'}
+{q:'12. type = NS인 resource record의 value에는 보통 무엇을 적을까?',o:['그 도메인의 IP 주소','그 도메인을 책임지는 authoritative name server의 hostname','캐시에 둘 시간(TTL)','root 서버 주소'],a:1,e:'NS record는 도메인 → 그 도메인을 책임지는 name server예요. IP 주소가 아니라 보통 hostname을 적어요. 예: (networkutopia.com, dns1.networkutopia.com, NS)'},
+{q:'13. (www.ibm.com, servereast.backup2.ibm.com, CNAME)에서 진짜 이름(canonical name)은?',o:['www.ibm.com','servereast.backup2.ibm.com','ibm.com','둘 다 별명이다'],a:1,e:'CNAME은 name에 별명(alias), value에 진짜 이름(canonical name)이 들어가요. 그래서 진짜 이름은 servereast.backup2.ibm.com이에요.'},
+{q:'14. 어떤 도메인으로 온 메일을 받을 메일(SMTP) 서버 이름을 알려 주는 record type은?',o:['A','NS','CNAME','MX'],a:3,e:'MX(mail exchange) record는 도메인 → 그 도메인의 SMTP 메일 서버 이름이에요.'},
+{q:'15. DNS 메시지 포맷에 대한 설명으로 맞는 것은?',o:['query와 reply의 포맷이 서로 다르다','query와 reply가 같은 포맷이고, reply는 query와 같은 identification을 쓴다','identification은 reply에만 있다','DNS 메시지는 HTTP처럼 ASCII 줄 단위로 쓴다'],a:1,e:'DNS는 query와 reply가 같은 포맷이에요. 16비트 identification으로 어느 질문의 답인지 맞춰요.'},
+{q:'16. DHCP 메시지 4개의 순서로 맞는 것은?',o:['request → offer → discover → ACK','discover → request → offer → ACK','discover → offer → request → ACK','offer → discover → ACK → request'],a:2,e:'discover("서버 있어요?") → offer("이 주소 쓸래?") → request("이 주소 쓸게요!") → ACK("확정!") 순서예요. 앞의 둘은 생략할 수 있어요.'},
+{q:'17. 새로 들어온 노트북이 보내는 DHCP discover의 출발지·목적지 IP 주소는?',o:['223.1.2.4 → 223.1.2.5','0.0.0.0 → 223.1.2.5','0.0.0.0 → 255.255.255.255','255.255.255.255 → 0.0.0.0'],a:2,e:'아직 내 주소가 없으니 출발지는 0.0.0.0, 서버가 어디 있는지 모르니 목적지는 broadcast 주소 255.255.255.255예요.'},
+{q:'18. DHCP ACK로 받는 정보가 아닌 것은?',o:['내 IP 주소','subnet mask','first-hop router 주소','웹 서버(www.google.com)의 IP 주소'],a:3,e:'DHCP는 IP 주소, subnet mask, first-hop router, DNS 서버 주소를 줘요. 웹 서버 IP는 나중에 DNS로 알아내요.'},
+{q:'19. 노트북이 www.google.com에 처음 접속할 때, DNS query를 보내기 직전에 먼저 필요한 것은?',o:['TCP 3-way handshake','first-hop router의 MAC 주소를 알아내는 ARP','HTTP GET','DHCP discover를 한 번 더'],a:1,e:'DNS 서버는 다른 네트워크에 있으니 먼저 first-hop router로 프레임을 보내야 하고, 그러려면 router의 MAC 주소가 필요해요. 그래서 ARP가 DNS보다 먼저예요.'},
+{q:'20. 웹페이지 하나가 뜨기까지 일어나는 순서로 맞는 것은?',o:['DNS → DHCP → ARP → TCP → HTTP','DHCP → ARP → DNS → TCP → HTTP','DHCP → DNS → HTTP → TCP','ARP → DHCP → TCP → DNS → HTTP'],a:1,e:'주소 받기(DHCP) → router MAC 알기(ARP) → google.com IP 알기(DNS) → 연결 맺기(TCP) → 웹페이지 요청(HTTP) 순서예요.'}
 ];
 var list=root.querySelector('.cwq-list'),score=root.querySelector('.cwq-score'),done={};
 Q.forEach(function(it,i){
