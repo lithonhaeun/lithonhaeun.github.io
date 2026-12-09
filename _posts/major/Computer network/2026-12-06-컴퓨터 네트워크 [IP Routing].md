@@ -272,7 +272,7 @@ eBGP, iBGP의 자세한 동작은 여기서는 따로 다루지 않을게요.
 
 ## Part 3. Link state: Dijkstra 알고리즘 (Dijkstra's Link-State Routing Algorithm)
 
-[Dijkstra 알고리즘 예제.mp4](Dijkstra%20%E1%84%8B%E1%85%A1%E1%86%AF%E1%84%80%E1%85%A9%E1%84%85%E1%85%B5%E1%84%8C%E1%85%B3%E1%86%B7%20%E1%84%8B%E1%85%A8%E1%84%8C%E1%85%A6.mp4)
+<video src="/assets/img/major/computer-network/2026-12-06-컴퓨터-네트워크-ip-routing/dijkstra.mp4" controls playsinline preload="metadata" width="100%"></video>
 
 이제 intra-domain routing 알고리즘 두 개를 제대로 볼 차례예요.
 
@@ -473,7 +473,7 @@ bandwidth로 cost를 정하면 링크 용량은 고정이니까 괜찮아요.<br
 
 ## Part 4. Distance vector: Bellman-Ford 알고리즘 (Distance Vector Algorithm)
 
-[Bellman-Ford 알고리즘 예제.mp4](Bellman-Ford%20%E1%84%8B%E1%85%A1%E1%86%AF%E1%84%80%E1%85%A9%E1%84%85%E1%85%B5%E1%84%8C%E1%85%B3%E1%86%B7%20%E1%84%8B%E1%85%A8%E1%84%8C%E1%85%A6.mp4)
+<video src="/assets/img/major/computer-network/2026-12-06-컴퓨터-네트워크-ip-routing/bellman-ford.mp4" controls playsinline preload="metadata" width="100%"></video>
 
 ### 4-1. Bellman-Ford equation
 
