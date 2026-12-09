@@ -21,7 +21,7 @@ IP forwarding을 볼 때 라우터는 forwarding table만 보고 packet을 내�
 4. **Part 4 — Distance Vector: Bellman-Ford:** Bellman-Ford equation, 정보가 퍼지는 방식, count-to-infinity
 5. **Part 5 — Real Computer Network Examples:** 캠퍼스 네트워크와 데이터센터 네트워크
 
-깊게 들어가면 대학원 수준까지 끝없이 넓어지는 분야라서, 여기서는 아주 간단한 상황만 이론 중심으로 볼 거예요.
+ 여기서는 아주 간단한 상황만 이론 중심으로 볼 거예요.
 
 >그림은 한 장에 핵심 하나씩 담아서 새로 그렸고, 문제들은 클로드한테 내달라고 부탁한 거예요!
 
@@ -55,7 +55,7 @@ IP forwarding을 볼 때 라우터는 forwarding table만 보고 packet을 내�
 길 찾기 앱을 떠올려 보면, 어떤 사람은 무조건 최단 거리가 좋고, 어떤 사람은 대중교통으로 편하게 가는 길이 좋잖아요.
 
 네트워크도 똑같아요. **비용이 가장 적은 길**, **가장 빠른 길**, **가장 덜 붐비는 길** 중에 뭘 고를지는 관리자마다 생각이 달라요.<br>
-그래서 routing은 네트워킹에서 "top-10" 안에 드는 어려운 문제라고 불린대요.
+그래서 routing은 네트워킹에서 "top-10" 안에 드는 어려운 문제라고 불려요.
 
 ---
 
@@ -128,9 +128,6 @@ Bellman-Ford도 최단 경로로 유명하지만, 이렇게 **분산(decentraliz
 
 - <mark class="pink"><strong>static</strong></mark>: 경로가 천천히 바뀐다고 가정해요. 예를 들어 "하루에 한 번만 다시 계산하자"는 건, 하루 정도로는 경로가 별로 안 바뀐다고 판단한 거예요.
 - <mark class="pink"><strong>dynamic</strong></mark>: 경로가 자주 바뀌어요. 드론 편대로 만든 military network나 차량끼리 만든 네트워크처럼 기기가 계속 움직이면 최적 경로도 시시각각 바뀌어요. 그래서 주기적으로, 또는 link cost가 바뀔 때마다 빠르게 대응해야 해요.
-
->Dijkstra와 Bellman-Ford는 학부 수준에서 보는 대표 예시일 뿐이에요. 네트워크 경로 최적화는 엄청 넓은 분야라서, 이런 **큰 틀이 있다**는 것만큼은 꼭 기억하기!
-{:.note}
 
 ---
 
@@ -275,6 +272,8 @@ eBGP, iBGP의 자세한 동작은 여기서는 따로 다루지 않을게요.
 
 ## Part 3. Link state: Dijkstra 알고리즘 (Dijkstra's Link-State Routing Algorithm)
 
+[Dijkstra 알고리즘 예제.mp4](Dijkstra%20%E1%84%8B%E1%85%A1%E1%86%AF%E1%84%80%E1%85%A9%E1%84%85%E1%85%B5%E1%84%8C%E1%85%B3%E1%86%B7%20%E1%84%8B%E1%85%A8%E1%84%8C%E1%85%A6.mp4)
+
 이제 intra-domain routing 알고리즘 두 개를 제대로 볼 차례예요.
 
 >**시험 관련!**
@@ -417,7 +416,7 @@ predecessor를 화살표로 그리면 항상 **tree** 모양이 나와요. 이�
 
 ---
 
-### 3-5. 복잡도
+### 3-5. 복잡도 
 
 #### ① Algorithm complexity
 
@@ -457,7 +456,7 @@ bandwidth로 cost를 정하면 링크 용량은 고정이니까 괜찮아요.<br
 
 ![Route oscillation: link cost가 traffic 양에 따라 바뀌면](/assets/img/major/computer-network/2026-12-06-컴퓨터-네트워크-ip-routing/ip-routing-14.png)
 
-이런 상황에서 Dijkstra를 반복해서 돌리면 <mark class="pink"><strong>route oscillation</strong></mark>이 생길 수 있어요.
+이런 상황에서 Dijkstra를 반복해서 돌리면 <mark class="pink"><strong>route oscillation</strong></mark>(경로진동)이 생길 수 있어요.
 
 1. 한가한 경로가 보여서 다들 그쪽으로 방향을 바꿔요.
 2. 그러면 그쪽이 붐벼서 cost가 올라가요.
@@ -473,6 +472,8 @@ bandwidth로 cost를 정하면 링크 용량은 고정이니까 괜찮아요.<br
 ---
 
 ## Part 4. Distance vector: Bellman-Ford 알고리즘 (Distance Vector Algorithm)
+
+[Bellman-Ford 알고리즘 예제.mp4](Bellman-Ford%20%E1%84%8B%E1%85%A1%E1%86%AF%E1%84%80%E1%85%A9%E1%84%85%E1%85%B5%E1%84%8C%E1%85%B3%E1%86%B7%20%E1%84%8B%E1%85%A8%E1%84%8C%E1%85%A6.mp4)
 
 ### 4-1. Bellman-Ford equation
 
@@ -601,7 +602,7 @@ DV는 이론적으로는 특정 상황에서 얼마 만에 수렴하는지 증�
 
 ### 4-5. 문제로 정리하기
 
-이런건 문제로 풀어봐야 머리속에 박히겠죠?
+문제를 풀어야 머리가 정리되는 나~
 
 {% include quiz-ip-routing.html %}
 
@@ -619,7 +620,7 @@ DV는 이론적으로는 특정 상황에서 얼마 만에 수렴하는지 증�
 
 - firewall 4대, **라우터 10대**, **스위치 2000대 이상**
 - wireless access point 6000개, 유선 네트워크 잭 3만 개, 무선 기기 5만 5천 대
-- 이걸 전부 **약 15명**이 만들고 운영한대요. 와우..
+- 이걸 전부 **약 15명**이 만들고 운영한대요. 
 
 #### ① 건물 단위 Ethernet + 라우터
 
@@ -712,11 +713,6 @@ Facebook은 이런 식으로 topology를 직접 설계해서 공개하기도 했
 4. **Bellman-Ford equation**으로 다음 값과 next hop 구하기
 5. link state는 flooding, distance vector는 **이웃에게만**
 6. inter-AS는 **policy**가 들어간다
-
-### 다음 글에서 계속~
-
-이걸로 IP routing까지 정리했어요!<br>
-앞에서 미뤄 둔 DNS 나머지 부분이랑 DHCP도 따로 정리해볼게용
 
 ### 참고 자료
 
