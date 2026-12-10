@@ -12,7 +12,7 @@
   bear_width: 64
   tag_left: 7.8
 - id: study
-  subs: [토익, 탄소중립 프로젝트, Aiot 프로젝트]
+  subs: [토익, 탄소중립 프로젝트, Aiot 프로젝트, 논문]
   bear: /assets/img/bear-study.png
   small: /assets/img/bear-study-small.png
   thumb: /assets/img/cat-study.png
