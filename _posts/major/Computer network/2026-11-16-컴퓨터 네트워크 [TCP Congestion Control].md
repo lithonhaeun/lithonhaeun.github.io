@@ -691,7 +691,6 @@ Chrome으로 구글 사이트에 들어가면 실제로 QUIC으로 통신한대�
 | ssthresh | 로스 때 직전 cwnd/2, timeout이면 cwnd = 1, 3 dup ACK면 cwnd = 절반 |
 | TCP fairness | AIMD는 y = x로 수렴, 이상적인 가정에서는 fair |
 | UDP·parallel TCP | UDP는 혼잡 제어 없음, 연결을 여러 개 열면 더 많이 가져감 |
-| [Optional] | Tahoe vs Reno, CUBIC(리눅스 기본), delay-based·BBR, ECN |
 | TCP Timers | retransmission, persistence, keepalive, TIME-WAIT(2MSL) |
 | QUIC | UDP 위에 전송 기능, HTTP/3, 이름처럼 항상 빠른 건 아님 |
 
