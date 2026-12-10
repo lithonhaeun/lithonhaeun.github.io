@@ -502,3 +502,23 @@ img.postnav__thumb{transition:transform .3s}
   .prose blockquote.note::before,.prose blockquote.tip::before,
   .prose blockquote.warn::before,.prose blockquote.check::before{left:14px}
 }
+/* ───── 본문 안의 큰 제목 (글에서 # 으로 쓴 것) ───── */
+.prose h1{font-family:var(--pixel);font-weight:400;color:var(--ink);
+  font-size:clamp(28px,3.4vw,42px);line-height:1.2;letter-spacing:-.5px;word-break:keep-all;
+  margin:2.4em 0 .9em;padding-bottom:.45em;border-bottom:1px dashed var(--red);clear:both}
+.prose h1:first-child{margin-top:0}
+
+/* ───── 모바일 홈 첫 화면 ───── */
+@media (max-width:640px){
+  /* 곰돌이를 2+1 로 크게, 빈 공간은 줄여요 */
+  .shelf{flex-wrap:wrap;align-content:center;row-gap:44px;column-gap:14px;
+    min-height:calc(100svh - 45px);padding:28px 14px 96px}
+  .niche{width:min(44vw,200px)}
+  .niche__tagname{font-size:10px}
+  .niche__tagcount{font-size:8.5px}
+  .board__hello{min-height:150px;gap:14px;padding:30px 16px}
+  .board__big{font-size:28px}
+  .prose h1{font-size:26px}
+  .prose h2{font-size:26px}
+  .prose h3{font-size:20px}
+}
