@@ -36,6 +36,7 @@ layout: default
 
     <article class="prose">
       {{ content }}
+      {% if page.secret %}{% include secret-post.html %}{% endif %}
     </article>
     {% include attachments.html %}
     <nav class="postnav" aria-label="이전 글, 다음 글">
