@@ -607,7 +607,7 @@ AI가 현실 세계에서 일하는 시대
 
 ## 7. 마무리
 
-### 7-1. 전체 강의 정리 
+### 7-1. 전체 정리 
 ![img_29.png](/assets/img/major/physical-ai/2026-10-27-인공지능에서-physical-ai까지-2편/physical-ai2-30.png)
 
 ### 7-2. 꼭 기억해야 할 3가지 
