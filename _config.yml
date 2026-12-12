@@ -76,6 +76,10 @@ defaults:
     values:
       categories: [personal, "portfolio"]
   - scope:
+      path: "_posts/personal/비밀글"
+    values:
+      categories: [personal, "비밀글"]
+  - scope:
       path: "_posts/study/토익"
     values:
       categories: [study, "토익"]

@@ -1,6 +1,6 @@
 #!/bin/bash
 # 비밀글 만들기
-#  _secret/ 에 쓴 글을 암호화해서 _posts/ 에 넣어줍니다.
+#  _secret/ 에 쓴 글을 암호화해서 _posts/personal/비밀글/ 에 넣어줍니다.
 #  평문은 절대 깃허브에 올라가지 않습니다.
 
 cd "$(dirname "$0")" || exit 1

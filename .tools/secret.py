@@ -4,7 +4,7 @@
 비밀글 만들기
 
 _secret/ 에 평범하게 쓴 마크다운 글을 받아서,
-내용을 통째로 암호화한 글을 _posts/ 에 만들어 줍니다.
+내용을 통째로 암호화한 글을 _posts/personal/비밀글/ 에 만들어 줍니다.
 
 저장소에는 암호문만 올라가기 때문에, 비밀번호를 모르면 아무도 못 읽습니다.
 글 안에 넣은 사진도 암호문 안에 같이 넣어서 숨깁니다.
@@ -116,7 +116,8 @@ def main():
 
     # ── 결과 글 쓰기 ──────────────────────────────────────────
     out_name = os.path.basename(src)
-    out_path = os.path.join(repo, '_posts', out_name)
+    out_dir = os.path.join('_posts', 'personal', '비밀글')
+    out_path = os.path.join(repo, out_dir, out_name)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
     # 본문에는 안내 한 줄만 둡니다.
@@ -134,7 +135,7 @@ def main():
     # ── 결과 알려주기 ─────────────────────────────────────────
     size_kb = len(cipher) // 1024
     print(f"\n  제목      {title}")
-    print(f"  만든 글   _posts/{out_name}")
+    print(f"  만든 글   {out_dir}/{out_name}")
     print(f"  암호문    {size_kb if size_kb else '1 미만'} KB")
     if embedded:
         print(f"  숨긴 사진 {len(embedded)}장 ({img_bytes // 1024} KB)")
