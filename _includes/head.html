@@ -2,6 +2,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
+{% if page.secret or page.sitemap == false %}<meta name="robots" content="noindex, nofollow">{% endif %}
 {% if site.naver_site_verification != "" %}<meta name="naver-site-verification" content="{{ site.naver_site_verification }}">{% endif %}
 {% feed_meta %}
 <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
