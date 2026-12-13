@@ -79,6 +79,7 @@ defaults:
       path: "_posts/personal/비밀글"
     values:
       categories: [personal, "비밀글"]
+      sitemap: false        # 비밀글은 sitemap.xml 에서 빼요 (검색 노출 X)
   - scope:
       path: "_posts/study/토익"
     values:
