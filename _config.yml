@@ -37,7 +37,7 @@ social:
     - https://blog.naver.com/s103174
 webmaster_verifications:
   google: "C3YxYkm_5o51HDBv9ujiJNOUcS8CU5ODuob-6ygCzF8"          # 구글 서치 콘솔 인증 코드
-naver_site_verification: ""   # 네이버 서치어드바이저 인증 코드
+naver_site_verification: "7023515b813e141895698ab938b125e5b2d15884"   # 네이버 서치어드바이저 인증 코드
 
 # 빌드 설정 (건드리지 않아도 돼요)
 permalink: /posts/:year/:month/:day/:title/
