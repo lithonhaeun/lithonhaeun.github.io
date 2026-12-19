@@ -76,6 +76,10 @@ defaults:
     values:
       categories: [personal, "portfolio"]
   - scope:
+      path: "_posts/personal/개인작업"
+    values:
+      categories: [personal, "개인작업"]
+  - scope:
       path: "_posts/personal/비밀글"
     values:
       categories: [personal, "비밀글"]
